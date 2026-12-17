@@ -2039,50 +2039,41 @@
 
   <!-- ==================== FIREBASE REAL-TIME SYNC MODULE ==================== -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'bangkok-family-trip-default';
+    // Your exact Firebase project configuration (bangkok-2026-f0cec)
+    const firebaseConfig = {
+      apiKey: "AIzaSyDpqS2GT5X6SSwdv9V3txvQu4tBRt4xapg",
+      authDomain: "bangkok-2026-f0cec.firebaseapp.com",
+      projectId: "bangkok-2026-f0cec",
+      storageBucket: "bangkok-2026-f0cec.firebasestorage.app",
+      messagingSenderId: "538638760436",
+      appId: "1:538638760436:web:b128446208f1edf42ca1a1"
+    };
+
     let db = null;
-    let auth = null;
     let tripDocRef = null;
-    let isAuthenticated = false;
 
     async function initFirebaseSync() {
       try {
-        if (typeof __firebase_config === 'undefined') {
-          if (window.setSyncStatus) window.setSyncStatus('offline');
-          return;
-        }
+        if (window.setSyncStatus) window.setSyncStatus('connecting');
 
-        const firebaseConfig = {
-  apiKey: "AIzaSyDpqS2GT5X6SSwdv9V3txvQu4tBRt4xapg",
-  authDomain: "bangkok-2026-f0cec.firebaseapp.com",
-  projectId: "bangkok-2026-f0cec",
-  storageBucket: "bangkok-2026-f0cec.firebasestorage.app",
-  messagingSenderId: "538638760436",
-  appId: "1:538638760436:web:b128446208f1edf42ca1a1"
-};
         const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
+        const auth = getAuth(app);
         db = getFirestore(app);
 
-        // RULE 3: Authenticate BEFORE any Firestore queries
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
+        // Attempt anonymous auth as a soft fallback; if disabled or blocked,
+        // continue connecting directly so Firestore test-mode rules work seamlessly.
+        try {
           await signInAnonymously(auth);
+        } catch (authErr) {
+          console.warn('Anonymous auth skipped/unavailable, continuing directly to Firestore:', authErr);
         }
 
-        if (!auth.currentUser) {
-          if (window.setSyncStatus) window.setSyncStatus('offline');
-          return;
-        }
-        isAuthenticated = true;
-
-        // RULE 1: Strict public collaborative path for the family trip
-        tripDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'family_trips', 'bangkok-2026');
+        // Direct Firestore document path for your family trip
+        tripDocRef = doc(db, 'bangkok-trips', 'family-trip-2026');
 
         // Real-time listener for family-wide updates
         onSnapshot(
@@ -2094,7 +2085,7 @@
                 window._applyRemoteTripData(data);
               }
             } else {
-              // Seed initial default trip data to the cloud on first load
+              // Seed initial default trip data to Firestore on first load
               setDoc(tripDocRef, {
                 itinerary: window.DEFAULT_ITINERARY || [],
                 checklist: window.DEFAULT_CHECKLIST || [],
@@ -2113,7 +2104,7 @@
 
         // Expose cloud save helper to the main script
         window._saveTripToCloud = async (partialPayload) => {
-          if (!isAuthenticated || !auth.currentUser || !tripDocRef) return;
+          if (!tripDocRef) return;
           if (window.setSyncStatus) window.setSyncStatus('connecting');
           try {
             await setDoc(tripDocRef, {
