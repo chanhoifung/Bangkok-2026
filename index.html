@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Bangkok Family Trip · Dec 28, 2026 – Jan 1, 2027</title>
 
   <!-- Tailwind CSS -->
@@ -54,6 +54,17 @@
       background-color: #FAF8F4;
       color: #1F2937;
       scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      touch-action: manipulation;
+      overflow-x: hidden;
+    }
+
+    .safe-header {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .safe-main {
+      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
     }
 
     /* Custom subtle scrollbar */
@@ -131,35 +142,40 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- ==================== STICKY HEADER ==================== -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 gap-3">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm safe-header">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-2.5 sm:py-0 sm:h-16 gap-2">
         <!-- Brand / Trip Title -->
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-tealbrand-700 to-tealbrand-900 flex items-center justify-center text-white shadow-sm shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-tealbrand-700 to-tealbrand-900 flex items-center justify-center text-white shadow-sm shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
           </div>
           <div class="min-w-0">
-            <h1 id="hdr-title" class="text-base sm:text-lg font-bold text-stone-900 truncate leading-tight">
+            <h1 id="hdr-title" class="text-sm sm:text-lg font-bold text-stone-900 truncate leading-tight">
               Bangkok Family Trip
             </h1>
-            <p id="hdr-subtitle" class="text-xs text-stone-500 truncate">
+            <p id="hdr-subtitle" class="text-[11px] sm:text-xs text-stone-500 truncate leading-tight mt-0.5">
+              Dec 28, 2026 – Jan 1, 2027 · 5 Days 4 Nights
+            </p>
+          </div>
+        </div>
+
         <!-- Right Controls: Sync Status & Language Toggle -->
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <!-- Real-Time Sync Status Indicator -->
-          <div id="sync-status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 transition-all">
-            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-            <span id="sync-text" data-i18n="syncConnecting">Connecting...</span>
+          <div id="sync-status" class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap shrink-0 transition-all">
+            <span id="sync-dot" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
+            <span id="sync-text" class="whitespace-nowrap" data-i18n="syncConnecting">Connecting...</span>
           </div>
 
           <!-- Language Toggle -->
-          <div class="flex items-center bg-stone-100 rounded-full p-1 border border-stone-200" role="group" aria-label="Language switch">
-            <button id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 text-xs font-semibold rounded-full transition-all">
+          <div class="inline-flex items-center bg-stone-100 rounded-full p-0.5 sm:p-1 border border-stone-200 shrink-0" role="group" aria-label="Language switch">
+            <button id="lang-en" onclick="setLanguage('en')" class="px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-semibold rounded-full whitespace-nowrap shrink-0 transition-all">
               EN
             </button>
-            <button id="lang-zh" onclick="setLanguage('zh')" class="px-2.5 py-1 text-xs font-semibold rounded-full transition-all">
+            <button id="lang-zh" onclick="setLanguage('zh')" class="px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-semibold rounded-full whitespace-nowrap shrink-0 transition-all">
               繁中
             </button>
           </div>
@@ -168,29 +184,24 @@
 
       <!-- Main Navigation Tabs -->
       <nav class="flex items-center gap-1 -mb-px overflow-x-auto no-scrollbar">
-        <button id="nav-itinerary" onclick="switchTab('itinerary')" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
-          <span data-i18n="tabItinerary">Itinerary & Map</span>
+        <button id="nav-itinerary" onclick="switchTab('itinerary')" class="nav-tab inline-flex items-center gap-1.5 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap shrink-0 transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          <span class="whitespace-nowrap" data-i18n="tabItinerary">Itinerary & Map</span>
         </button>
-        <button id="nav-bookings" onclick="switchTab('bookings')" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
-          <span data-i18n="tabBookings">Bookings</span>
+        <button id="nav-bookings" onclick="switchTab('bookings')" class="nav-tab inline-flex items-center gap-1.5 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap shrink-0 transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
+          <span class="whitespace-nowrap" data-i18n="tabBookings">Bookings</span>
         </button>
-        <button id="nav-toolkit" onclick="switchTab('toolkit')" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          <span data-i18n="tabToolkit">Toolkit</span>
+        <button id="nav-toolkit" onclick="switchTab('toolkit')" class="nav-tab inline-flex items-center gap-1.5 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap shrink-0 transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="whitespace-nowrap" data-i18n="tabToolkit">Toolkit</span>
         </button>
       </nav>
     </div>
   </header>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
-
-    <!-- ===== TAB 1: ITINERARY & MAP ===== -->
-    <section id="tab-itinerary" class="space-y-4">
-
-      <!-- Quick Trip Strip -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-5 safe-main sm:pb-12">
       <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm">
           <div class="flex items-center gap-2">
@@ -855,7 +866,7 @@
         hdrSubtitle: 'Dec 28, 2026 – Jan 1, 2027 · 5 Days 4 Nights',
         syncConnecting: 'Syncing...',
         syncLive: 'Live Synced',
-        syncOffline: 'Offline Mode',
+        syncOffline: 'Offline',
         tabItinerary: 'Itinerary & Map',
         tabBookings: 'Bookings',
         tabToolkit: 'Toolkit',
@@ -943,7 +954,7 @@
         hdrSubtitle: '2026年12月28日 – 2027年1月1日 · 5日4夜',
         syncConnecting: '同步中...',
         syncLive: '即時同步',
-        syncOffline: '離線模式',
+        syncOffline: '離線',
         tabItinerary: '行程與地圖',
         tabBookings: '已確認預訂',
         tabToolkit: '實用工具',
@@ -1185,9 +1196,9 @@
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById(`nav-${t}`);
         if (t === tab) {
-          btn.className = 'nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-tealbrand-700 text-tealbrand-700 transition-colors whitespace-nowrap';
+          btn.className = 'nav-tab inline-flex items-center gap-1.5 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-tealbrand-700 text-tealbrand-700 whitespace-nowrap shrink-0 transition-colors';
         } else {
-          btn.className = 'nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition-colors whitespace-nowrap';
+          btn.className = 'nav-tab inline-flex items-center gap-1.5 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-stone-500 hover:text-stone-800 whitespace-nowrap shrink-0 transition-colors';
         }
       });
       if (tab === 'itinerary' && mainMap) {
@@ -1218,17 +1229,17 @@
     function renderDayPills() {
       const container = document.getElementById('day-pills');
       const dict = I18N[currentLang];
-      let html = `<button onclick="selectDay('all')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+      let html = `<button onclick="selectDay('all')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-all ${
         selectedDay === 'all' ? 'bg-tealbrand-800 text-white shadow-sm' : 'bg-white border border-stone-200 text-stone-600 hover:bg-stone-50'
       }">${dict.allDays}</button>`;
 
       DAY_META.forEach(d => {
         const isActive = selectedDay === d.id;
-        html += `<button onclick="selectDay(${d.id})" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+        html += `<button onclick="selectDay(${d.id})" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-all ${
           isActive ? 'text-white shadow-sm' : 'bg-white border border-stone-200 text-stone-600 hover:bg-stone-50'
         }" style="${isActive ? `background-color:${d.color}` : ''}">
-          <span class="w-2 h-2 rounded-full ${isActive ? 'bg-white' : ''}" style="${!isActive ? `background-color:${d.color}` : ''}"></span>
-          ${currentLang === 'en' ? d.en : d.zh}
+          <span class="w-2 h-2 rounded-full shrink-0 ${isActive ? 'bg-white' : ''}" style="${!isActive ? `background-color:${d.color}` : ''}"></span>
+          <span class="whitespace-nowrap">${currentLang === 'en' ? d.en : d.zh}</span>
         </button>`;
       });
       container.innerHTML = html;
@@ -1307,21 +1318,21 @@
                     </div>
                     ${notes ? `<p class="text-xs text-stone-600 mt-1.5 leading-relaxed">${notes}</p>` : ''}
                     <div class="flex flex-wrap items-center justify-between gap-2 mt-3 pt-2.5 border-t border-stone-100">
-                      <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-stone-500">
-                        <span class="text-tealbrand-700 font-semibold">${distHotel.toFixed(1)} km ${dict.fromHotel}</span>
-                        <span>(~${estHotel} ${dict.minDrive})</span>
-                        ${prevHtml}
+                      <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-stone-500 min-w-0">
+                        <span class="text-tealbrand-700 font-semibold whitespace-nowrap">${distHotel.toFixed(1)} km ${dict.fromHotel}</span>
+                        <span class="whitespace-nowrap">(~${estHotel} ${dict.minDrive})</span>
+                        ${prevHtml ? `<span class="whitespace-nowrap">${prevHtml}</span>` : ''}
                       </div>
-                      <div class="flex items-center gap-1" onclick="event.stopPropagation()">
-                        <a href="https://www.google.com/maps/search/?api=1&query=${stop.lat},${stop.lng}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 px-2 py-1 rounded-lg bg-stone-50 hover:bg-tealbrand-50 text-tealbrand-700 border border-stone-200 text-[11px] font-semibold transition-colors" title="${dict.openGoogleMaps}">
-                          📍 <span class="hidden sm:inline">${dict.openGoogleMaps}</span>
+                      <div class="flex items-center flex-wrap gap-1.5 shrink-0" onclick="event.stopPropagation()">
+                        <a href="https://www.google.com/maps/search/?api=1&query=${stop.lat},${stop.lng}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-50 hover:bg-tealbrand-50 text-tealbrand-700 border border-stone-200 text-[11px] font-semibold whitespace-nowrap transition-colors" title="${dict.openGoogleMaps}">
+                          <span>📍</span><span>${dict.openGoogleMaps}</span>
                         </a>
-                        <a href="https://www.google.com/maps/dir/?api=1&destination=${stop.lat},${stop.lng}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 px-2 py-1 rounded-lg bg-tealbrand-50 hover:bg-tealbrand-100 text-tealbrand-800 border border-tealbrand-200 text-[11px] font-semibold transition-colors" title="${dict.directions}">
-                          🧭 <span class="hidden sm:inline">${dict.directions}</span>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=${stop.lat},${stop.lng}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-tealbrand-50 hover:bg-tealbrand-100 text-tealbrand-800 border border-tealbrand-200 text-[11px] font-semibold whitespace-nowrap transition-colors" title="${dict.directions}">
+                          <span>🧭</span><span>${dict.directions}</span>
                         </a>
-                        <button onclick="moveStop('${stop.id}', -1)" ${idx === 0 ? 'disabled class="opacity-30 p-1"' : 'class="p-1 rounded-lg hover:bg-stone-100 text-stone-600"'}>↑</button>
-                        <button onclick="moveStop('${stop.id}', 1)" ${idx === stops.length - 1 ? 'disabled class="opacity-30 p-1"' : 'class="p-1 rounded-lg hover:bg-stone-100 text-stone-600"'}>↓</button>
-                        <select onchange="changeStopDay('${stop.id}', this.value)" class="text-[11px] bg-stone-50 border border-stone-200 rounded-lg px-1.5 py-0.5 text-stone-700 focus:outline-none">
+                        <button onclick="moveStop('${stop.id}', -1)" ${idx === 0 ? 'disabled class="opacity-30 px-1.5 py-1 text-xs"' : 'class="px-1.5 py-1 rounded-lg hover:bg-stone-100 text-stone-600 text-xs"'}>↑</button>
+                        <button onclick="moveStop('${stop.id}', 1)" ${idx === stops.length - 1 ? 'disabled class="opacity-30 px-1.5 py-1 text-xs"' : 'class="px-1.5 py-1 rounded-lg hover:bg-stone-100 text-stone-600 text-xs"'}>↓</button>
+                        <select onchange="changeStopDay('${stop.id}', this.value)" class="text-[11px] bg-stone-50 border border-stone-200 rounded-lg px-1.5 py-1 text-stone-700 focus:outline-none">
                           ${DAY_META.map(d => `<option value="${d.id}" ${d.id === stop.day ? 'selected' : ''}>D${d.id}</option>`).join('')}
                         </select>
                       </div>
