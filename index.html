@@ -60,7 +60,11 @@
     }
 
     .safe-header {
-      padding-top: env(safe-area-inset-top, 0px);
+      padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+    }
+
+    .safe-main {
+      padding-bottom: max(6rem, calc(env(safe-area-inset-bottom, 0px) + 5rem));
     }
 
     .safe-main {
@@ -143,9 +147,9 @@
 
   <!-- ==================== STICKY HEADER ==================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm safe-header">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between py-2.5 sm:py-0 sm:h-16 gap-2">
-        <!-- Brand / Trip Title -->
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-2 pb-0 flex flex-col gap-2">
+      <!-- Row 1: Brand / Trip Title & Language Toggle -->
+      <div class="flex items-center justify-between gap-2.5 w-full">
         <div class="flex items-center gap-2.5 min-w-0 flex-1">
           <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-tealbrand-700 to-tealbrand-900 flex items-center justify-center text-white shadow-sm shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -153,37 +157,36 @@
             </svg>
           </div>
           <div class="min-w-0">
-            <h1 id="hdr-title" class="text-sm sm:text-lg font-bold text-stone-900 truncate leading-tight">
+            <h1 id="hdr-title" class="text-sm sm:text-lg font-bold text-stone-900 leading-tight whitespace-nowrap">
               Bangkok Family Trip
             </h1>
-            <p id="hdr-subtitle" class="text-[11px] sm:text-xs text-stone-500 truncate leading-tight mt-0.5">
-              Dec 28, 2026 – Jan 1, 2027 · 5 Days 4 Nights
+            <p id="hdr-subtitle" class="text-[11px] sm:text-xs text-stone-500 leading-tight mt-0.5 whitespace-nowrap">
+              Dec 28, 2026 – Jan 1, 2027
             </p>
           </div>
         </div>
 
-        <!-- Right Controls: Sync Status & Language Toggle -->
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <!-- Real-Time Sync Status Indicator -->
-          <div id="sync-status" class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap shrink-0 transition-all">
-            <span id="sync-dot" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
-            <span id="sync-text" class="whitespace-nowrap" data-i18n="syncConnecting">Connecting...</span>
-          </div>
-
-          <!-- Language Toggle -->
-          <div class="inline-flex items-center bg-stone-100 rounded-full p-0.5 sm:p-1 border border-stone-200 shrink-0" role="group" aria-label="Language switch">
-            <button id="lang-en" onclick="setLanguage('en')" class="px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-semibold rounded-full whitespace-nowrap shrink-0 transition-all">
-              EN
-            </button>
-            <button id="lang-zh" onclick="setLanguage('zh')" class="px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-semibold rounded-full whitespace-nowrap shrink-0 transition-all">
-              繁中
-            </button>
-          </div>
+        <!-- Language Toggle (never wraps vertically) -->
+        <div class="inline-flex items-center bg-stone-100 rounded-full p-0.5 border border-stone-200 shrink-0" role="group" aria-label="Language switch">
+          <button id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 text-xs font-semibold rounded-full whitespace-nowrap shrink-0 transition-all">
+            EN
+          </button>
+          <button id="lang-zh" onclick="setLanguage('zh')" class="px-2.5 py-1 text-xs font-semibold rounded-full whitespace-nowrap shrink-0 transition-all">
+            繁中
+          </button>
         </div>
       </div>
 
-      <!-- Main Navigation Tabs -->
-      <nav class="flex items-center gap-1 -mb-px overflow-x-auto no-scrollbar">
+      <!-- Row 2: Slim Sync Status Row -->
+      <div class="flex items-center w-full">
+        <div id="sync-status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap shrink-0 transition-all">
+          <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
+          <span id="sync-text" class="whitespace-nowrap" data-i18n="syncConnecting">Connecting...</span>
+        </div>
+      </div>
+
+      <!-- Row 3: Full-Width Navigation Tabs -->
+      <nav class="flex items-center gap-1 w-full overflow-x-auto no-scrollbar border-t border-stone-100 pt-0.5">
         <button id="nav-itinerary" onclick="switchTab('itinerary')" class="nav-tab inline-flex items-center gap-1.5 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap shrink-0 transition-colors">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
           <span class="whitespace-nowrap" data-i18n="tabItinerary">Itinerary & Map</span>
