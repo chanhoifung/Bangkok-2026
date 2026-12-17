@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bangkok Family Trip · Dec 28, 2026 – Jan 1, 2027</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter + Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet.js CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF8F4',
+            sand: '#F2EDE4',
+            tealbrand: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              600: '#0D9488',
+              700: '#0F766E',
+              800: '#0F5C5C',
+              900: '#0C4646',
+            },
+            amberbrand: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body {
+      font-family: "Inter", "Noto Sans TC", system-ui, sans-serif;
+      background-color: #FAF8F4;
+      color: #1F2937;
+      scroll-behavior: smooth;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Leaflet custom pin styling */
+    .custom-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease;
+    }
+    .custom-pin:hover {
+      transform: scale(1.15);
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(15, 92, 92, 0.15);
+      padding: 2px;
+    }
+    .leaflet-popup-content {
+      margin: 12px 14px;
+      font-family: "Inter", "Noto Sans TC", sans-serif;
+    }
+
+    /* Hide scrollbar for horizontal pill scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Highlight pulse when clicking a map marker */
+    @keyframes cardPulse {
+      0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(13, 148, 136, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+    }
+    .card-highlight {
+      animation: cardPulse 1.2s ease-out;
+      border-color: #0D9488 !important;
+    }
+
+    /* Toast animation */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-animate {
+      animation: toastIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand / Trip Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-tealbrand-700 to-tealbrand-900 flex items-center justify-center text-white shadow-sm shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 id="hdr-title" class="text-base sm:text-lg font-bold text-stone-900 truncate leading-tight">
+              Bangkok Family Trip
+            </h1>
+            <p id="hdr-subtitle" class="text-xs text-stone-500 truncate">
+        <!-- Right Controls: Sync Status & Language Toggle -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Real-Time Sync Status Indicator -->
+          <div id="sync-status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 transition-all">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            <span id="sync-text" data-i18n="syncConnecting">Connecting...</span>
+          </div>
+
+          <!-- Language Toggle -->
+          <div class="flex items-center bg-stone-100 rounded-full p-1 border border-stone-200" role="group" aria-label="Language switch">
+            <button id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 text-xs font-semibold rounded-full transition-all">
+              EN
+            </button>
+            <button id="lang-zh" onclick="setLanguage('zh')" class="px-2.5 py-1 text-xs font-semibold rounded-full transition-all">
+              繁中
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="flex items-center gap-1 -mb-px overflow-x-auto no-scrollbar">
+        <button id="nav-itinerary" onclick="switchTab('itinerary')" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          <span data-i18n="tabItinerary">Itinerary & Map</span>
+        </button>
+        <button id="nav-bookings" onclick="switchTab('bookings')" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
+          <span data-i18n="tabBookings">Bookings</span>
+        </button>
+        <button id="nav-toolkit" onclick="switchTab('toolkit')" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span data-i18n="tabToolkit">Toolkit</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
+
+    <!-- ===== TAB 1: ITINERARY & MAP ===== -->
+    <section id="tab-itinerary" class="space-y-4">
+
+      <!-- Quick Trip Strip -->
+      <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-tealbrand-50 text-tealbrand-700 font-bold">✈</span>
+            <span class="font-medium text-stone-800">TG 601</span>
+            <span class="text-stone-500">28 Dec 12:55→14:55</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-amberbrand-50 text-amberbrand-700 font-bold">🏨</span>
+            <span id="strip-hotel-name" class="font-medium text-stone-800">Oakwood Suites Bangkok</span>
+            <button onclick="copyThaiAddress()" class="text-xs font-semibold text-tealbrand-700 hover:text-tealbrand-900 underline underline-offset-2" data-i18n="copyThaiShort">Copy Thai Addr</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-tealbrand-50 text-tealbrand-700 font-bold">↩</span>
+            <span class="font-medium text-stone-800">TG 606</span>
+            <span class="text-stone-500">01 Jan 15:35→19:30</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="openAddModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-tealbrand-700 hover:bg-tealbrand-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span data-i18n="addDestination">Add Stop</span>
+          </button>
+          <button onclick="openResetModal()" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 text-xs font-medium transition-colors" data-i18n-title="resetTitle" title="Reset to default">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span class="hidden sm:inline" data-i18n="resetBtn">Reset</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Day Selector Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="day-pills">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Mobile List / Map Switcher -->
+      <div class="flex lg:hidden bg-stone-200/70 p-1 rounded-xl">
+        <button id="mob-view-list" onclick="setMobileView('list')" class="flex-1 py-2 text-xs font-semibold rounded-lg transition-all" data-i18n="viewList">Itinerary List</button>
+        <button id="mob-view-map" onclick="setMobileView('map')" class="flex-1 py-2 text-xs font-semibold rounded-lg transition-all" data-i18n="viewMap">Interactive Map</button>
+      </div>
+
+      <!-- Split Grid: Left Itinerary / Right Sticky Map -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Left Column: Itinerary List -->
+        <div id="itinerary-panel" class="lg:col-span-5 xl:col-span-5 space-y-4">
+          <div id="itinerary-list" class="space-y-4">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Right Column: Sticky Interactive Map -->
+        <div id="map-panel" class="lg:col-span-7 xl:col-span-7 lg:sticky lg:top-[128px] hidden lg:block">
+          <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm overflow-hidden">
+            <div class="px-4 py-2.5 bg-stone-50/80 border-b border-stone-200/70 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-tealbrand-600"></span>
+                <span class="text-xs font-semibold text-stone-700" data-i18n="mapTitle">Interactive Trip Map</span>
+              </div>
+              <div class="flex items-center gap-3 text-[11px] text-stone-500">
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amberbrand-600 inline-block"></span><span data-i18n="legendHotel">Hotel</span></span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-700 inline-block"></span><span data-i18n="legendAirport">BKK</span></span>
+                <button onclick="fitMapBounds()" class="text-tealbrand-700 font-semibold hover:underline" data-i18n="fitBounds">Fit All</button>
+              </div>
+            </div>
+            <div id="main-map" class="w-full h-[520px] lg:h-[calc(100vh-200px)] min-h-[420px] max-h-[720px] z-10"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== TAB 2: CONFIRMED BOOKINGS ===== -->
+    <section id="tab-bookings" class="hidden space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-stone-900" data-i18n="bookingsHeading">Confirmed Bookings & Trip Summary</h2>
+          <p class="text-sm text-stone-500 mt-0.5" data-i18n="bookingsSub">All flight and hotel details ready for offline viewing.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Outbound Flight Card -->
+        <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-[#5B3A82] to-[#744BA3] px-5 py-3.5 text-white flex items-center justify-between">
+            <div class="flex items-center gap-2 font-semibold text-sm sm:text-base">
+              <span>Hong Kong</span>
+              <svg class="w-4 h-4 opacity-90" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              <span>Bangkok</span>
+            </div>
+            <span class="text-xs font-semibold bg-white/20 px-2.5 py-1 rounded-full" data-i18n="outboundLabel">Outbound</span>
+          </div>
+          <div class="p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-2xl font-bold text-stone-900">12:55</div>
+                <div class="text-xs font-semibold text-stone-600 mt-0.5">Mon, 28 Dec 2026</div>
+                <div class="text-xs text-stone-500 mt-1">HKG · Terminal 1</div>
+              </div>
+              <div class="flex-1 text-center px-2">
+                <div class="text-xs font-medium text-stone-500">3h 0m</div>
+                <div class="h-[2px] bg-stone-200 my-1.5 relative">
+                  <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-1.5 text-[11px] text-tealbrand-700 font-semibold" data-i18n="nonstop">Nonstop</span>
+                </div>
+                <div class="text-xs font-bold text-[#5B3A82]">TG 601</div>
+              </div>
+              <div class="text-right">
+                <div class="text-2xl font-bold text-stone-900">14:55</div>
+                <div class="text-xs font-semibold text-stone-600 mt-0.5">Mon, 28 Dec 2026</div>
+                <div class="text-xs text-stone-500 mt-1">BKK · Suvarnabhumi</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-3 border-t border-stone-100 text-xs">
+              <div><div class="text-stone-400" data-i18n="aircraft">Aircraft</div><div class="font-semibold text-stone-800 mt-0.5">Boeing 777-300ER</div></div>
+              <div><div class="text-stone-400" data-i18n="cabinClass">Class</div><div class="font-semibold text-stone-800 mt-0.5">Economy (V)</div></div>
+              <div><div class="text-stone-400" data-i18n="seat">Seat</div><div class="font-semibold text-stone-800 mt-0.5">42J</div></div>
+              <div><div class="text-stone-400" data-i18n="baggage">Baggage</div><div class="font-semibold text-stone-800 mt-0.5">1 PC</div></div>
+              <div><div class="text-stone-400" data-i18n="fareBasis">Fare Basis</div><div class="font-semibold text-stone-800 mt-0.5">VLRST</div></div>
+              <div><div class="text-stone-400" data-i18n="carbon">Carbon</div><div class="font-semibold text-stone-800 mt-0.5">135 kg CO₂e</div></div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-stone-100 text-xs">
+              <span class="text-stone-500">Thai Airways International</span>
+              <div class="flex items-center gap-2">
+                <a href="https://www.google.com/maps/search/?api=1&query=13.6900,100.7501" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-tealbrand-700 hover:text-tealbrand-900 font-semibold hover:underline">
+                  <span>📍</span><span data-i18n="googleMapsBkk">BKK on Google Maps</span>
+                </a>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">
+                  ✓ <span data-i18n="confirmed">Confirmed</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Return Flight Card -->
+        <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-[#5B3A82] to-[#744BA3] px-5 py-3.5 text-white flex items-center justify-between">
+            <div class="flex items-center gap-2 font-semibold text-sm sm:text-base">
+              <span>Bangkok</span>
+              <svg class="w-4 h-4 opacity-90" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              <span>Hong Kong</span>
+            </div>
+            <span class="text-xs font-semibold bg-white/20 px-2.5 py-1 rounded-full" data-i18n="returnLabel">Return</span>
+          </div>
+          <div class="p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-2xl font-bold text-stone-900">15:35</div>
+                <div class="text-xs font-semibold text-stone-600 mt-0.5">Fri, 01 Jan 2027</div>
+                <div class="text-xs text-stone-500 mt-1">BKK · Suvarnabhumi</div>
+              </div>
+              <div class="flex-1 text-center px-2">
+                <div class="text-xs font-medium text-stone-500">2h 55m</div>
+                <div class="h-[2px] bg-stone-200 my-1.5 relative">
+                  <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-1.5 text-[11px] text-tealbrand-700 font-semibold" data-i18n="nonstop">Nonstop</span>
+                </div>
+                <div class="text-xs font-bold text-[#5B3A82]">TG 606</div>
+              </div>
+              <div class="text-right">
+                <div class="text-2xl font-bold text-stone-900">19:30</div>
+                <div class="text-xs font-semibold text-stone-600 mt-0.5">Fri, 01 Jan 2027</div>
+                <div class="text-xs text-stone-500 mt-1">HKG · Terminal 1</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-3 border-t border-stone-100 text-xs">
+              <div><div class="text-stone-400" data-i18n="aircraft">Aircraft</div><div class="font-semibold text-stone-800 mt-0.5">Airbus A321NEO</div></div>
+              <div><div class="text-stone-400" data-i18n="cabinClass">Class</div><div class="font-semibold text-stone-800 mt-0.5">Economy (K)</div></div>
+              <div><div class="text-stone-400" data-i18n="seat">Seat</div><div class="font-semibold text-stone-800 mt-0.5">32B</div></div>
+              <div><div class="text-stone-400" data-i18n="baggage">Baggage</div><div class="font-semibold text-stone-800 mt-0.5">1 PC</div></div>
+              <div><div class="text-stone-400" data-i18n="fareBasis">Fare Basis</div><div class="font-semibold text-stone-800 mt-0.5">KLRST</div></div>
+              <div><div class="text-stone-400" data-i18n="airline">Airline</div><div class="font-semibold text-stone-800 mt-0.5">Thai Airways</div></div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-stone-100 text-xs">
+              <span class="text-stone-500">Thai Airways International</span>
+              <div class="flex items-center gap-2">
+                <a href="https://www.google.com/maps/dir/?api=1&destination=13.6900,100.7501" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-tealbrand-700 hover:text-tealbrand-900 font-semibold hover:underline">
+                  <span>🧭</span><span data-i18n="directions">Directions</span>
+                </a>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">
+                  ✓ <span data-i18n="confirmed">Confirmed</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hotel Card -->
+      <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-tealbrand-800 to-tealbrand-700 px-5 py-3.5 text-white flex items-center justify-between">
+          <div class="flex items-center gap-2 font-semibold">
+            <span>🏨</span>
+            <span data-i18n="hotelSectionTitle">Accommodation · 4 Nights</span>
+          </div>
+          <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full font-medium">BTS Phrom Phong</span>
+        </div>
+        <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="md:col-span-2 space-y-3">
+            <div>
+              <h3 class="text-xl font-bold text-stone-900">Oakwood Suites Bangkok</h3>
+              <p class="text-sm font-medium text-stone-600 mt-0.5">曼谷橡樹套房酒店</p>
+              <p class="text-sm text-tealbrand-700 font-medium mt-1">โรงแรมโอ๊ควูดสวีทกรุงเทพ</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm pt-2">
+              <div class="bg-sand/60 rounded-xl p-3">
+                <div class="text-xs text-stone-500" data-i18n="checkInOut">Check-in → Check-out</div>
+                <div class="font-semibold text-stone-800 mt-0.5">28 Dec 2026 → 1 Jan 2027</div>
+                <div class="text-xs text-stone-500 mt-0.5" data-i18n="fourNights">4 nights</div>
+              </div>
+              <div class="bg-sand/60 rounded-xl p-3">
+                <div class="text-xs text-stone-500" data-i18n="roomType">Room Type</div>
+                <div class="font-semibold text-stone-800 mt-0.5" data-i18n="roomValue">Executive Studio, 1 Room</div>
+                <div class="text-xs text-stone-500 mt-0.5">+66 2 059 2888</div>
+              </div>
+            </div>
+            <div class="text-xs text-stone-600 leading-relaxed pt-1">
+              <span class="font-semibold text-stone-800" data-i18n="addressLabel">Address:</span>
+              20 Soi Sukhumvit 24, Sukhumvit Road, Khlong Tan, Khlong Toei, Bangkok 10110, Thailand
+            </div>
+          </div>
+          <div class="flex flex-col justify-between gap-3 bg-cream rounded-xl p-4 border border-stone-200/70">
+            <div class="text-xs text-stone-500 space-y-1">
+              <div class="font-semibold text-stone-800 text-sm" data-i18n="taxiCardTitle">For Taxi Drivers</div>
+              <p data-i18n="taxiCardDesc">Copy the Thai name & address or show it full screen when taking a taxi or Grab.</p>
+            </div>
+            <div class="space-y-2">
+              <button onclick="copyThaiAddress()" class="w-full py-2.5 px-4 rounded-xl bg-tealbrand-700 hover:bg-tealbrand-800 text-white text-sm font-semibold transition-colors shadow-sm flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span data-i18n="copyThaiBtn">Copy Thai Address</span>
+              </button>
+              <button onclick="showDriverCard(0)" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-stone-50 text-stone-800 border border-stone-200 text-sm font-semibold transition-colors" data-i18n="showDriverFull">
+                Show Full-Screen Card
+              </button>
+              <a href="https://www.google.com/maps/search/?api=1&query=13.7291,100.5692" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-4 rounded-xl bg-amberbrand-50 hover:bg-amberbrand-100 text-amberbrand-700 border border-amberbrand-200 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                <span>📍</span><span data-i18n="openGoogleMaps">Google Maps</span>
+              </a>
+              <button onclick="switchTab('itinerary'); focusOnHotel();" class="w-full py-2 px-4 rounded-xl text-tealbrand-700 hover:bg-tealbrand-50 text-xs font-semibold transition-colors" data-i18n="viewOnMap">
+                View Hotel on Map →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TAB 3: TOOLKIT ===== -->
+    <section id="tab-toolkit" class="hidden space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-stone-900" data-i18n="toolkitHeading">Travel Toolkit</h2>
+        <p class="text-sm text-stone-500 mt-0.5" data-i18n="toolkitSub">Handy helpers for currency, packing, Thai phrases, and Bangkok transit.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Currency Converter -->
+        <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-stone-900 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-amberbrand-50 text-amberbrand-600 flex items-center justify-center">💱</span>
+              <span data-i18n="currTitle">THB ↔ HKD Converter</span>
+            </h3>
+            <div class="flex items-center gap-1.5 text-xs text-stone-500">
+              <span>1 HKD =</span>
+              <input id="fx-rate" type="number" step="0.01" value="4.35" oninput="convertCurrency('thb')" class="w-16 px-2 py-1 rounded-lg border border-stone-200 text-center font-semibold text-stone-800 focus:outline-none focus:border-tealbrand-600">
+              <span>THB</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-semibold text-stone-500 block mb-1">THB (฿)</label>
+              <input id="fx-thb" type="number" value="1000" oninput="convertCurrency('thb')" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-lg font-bold text-stone-900 focus:outline-none focus:border-tealbrand-600">
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-stone-500 block mb-1">HKD ($)</label>
+              <input id="fx-hkd" type="number" value="229.89" oninput="convertCurrency('hkd')" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-lg font-bold text-tealbrand-700 focus:outline-none focus:border-tealbrand-600">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setThbAmount(100)" class="px-3 py-1.5 rounded-lg bg-sand hover:bg-stone-200 text-xs font-semibold text-stone-700 transition-colors">100 ฿</button>
+            <button onclick="setThbAmount(300)" class="px-3 py-1.5 rounded-lg bg-sand hover:bg-stone-200 text-xs font-semibold text-stone-700 transition-colors">300 ฿</button>
+            <button onclick="setThbAmount(500)" class="px-3 py-1.5 rounded-lg bg-sand hover:bg-stone-200 text-xs font-semibold text-stone-700 transition-colors">500 ฿</button>
+            <button onclick="setThbAmount(1000)" class="px-3 py-1.5 rounded-lg bg-sand hover:bg-stone-200 text-xs font-semibold text-stone-700 transition-colors">1,000 ฿</button>
+            <button onclick="setThbAmount(2000)" class="px-3 py-1.5 rounded-lg bg-sand hover:bg-stone-200 text-xs font-semibold text-stone-700 transition-colors">2,000 ฿</button>
+          </div>
+        </div>
+
+        <!-- Emergency & Transit Info -->
+        <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-5 space-y-4">
+          <h3 class="font-bold text-stone-900 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center">🚨</span>
+            <span data-i18n="transitTitle">Emergency & Bangkok Transit Tips</span>
+          </h3>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div class="bg-red-50/70 border border-red-100 rounded-xl p-3">
+              <div class="text-xs text-red-600 font-medium" data-i18n="touristPolice">Tourist Police (EN/ZH)</div>
+              <div class="text-xl font-bold text-red-700 mt-0.5">1155</div>
+            </div>
+            <div class="bg-stone-50 border border-stone-200 rounded-xl p-3">
+              <div class="text-xs text-stone-500 font-medium" data-i18n="emergencyNum">General Emergency</div>
+              <div class="text-xl font-bold text-stone-800 mt-0.5">191</div>
+            </div>
+          </div>
+          <ul class="text-xs sm:text-sm text-stone-600 space-y-2 leading-relaxed">
+            <li class="flex items-start gap-2">
+              <span class="text-tealbrand-600 font-bold">•</span>
+              <span data-i18n="tipBTS"><strong>BTS Phrom Phong (E5):</strong> ~3 min walk from Oakwood Suites Bangkok. Direct line to Asok (Terminal 21), Siam, and Mo Chit.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-tealbrand-600 font-bold">•</span>
+              <span data-i18n="tipAirport"><strong>From BKK Airport:</strong> Metered taxi from Level 1 takes ~40–60 min (~350–500 THB + tolls). Or Airport Rail Link to Makkasan/Phaya Thai.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-tealbrand-600 font-bold">•</span>
+              <span data-i18n="tipGrab"><strong>Grab / Bolt Apps:</strong> Best for family rides to avoid traffic negotiation and easily pin your destination.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Family Packing Checklist -->
+        <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-stone-900 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-tealbrand-50 text-tealbrand-700 flex items-center justify-center">✅</span>
+              <span data-i18n="checklistTitle">Family Packing Checklist</span>
+            </h3>
+            <span id="checklist-progress" class="text-xs font-semibold text-tealbrand-700 bg-tealbrand-50 px-2.5 py-1 rounded-full">0 / 0</span>
+          </div>
+          <div class="flex gap-2">
+            <input id="new-check-item" type="text" class="flex-1 px-3 py-2 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-tealbrand-600" placeholder="Add packing item...">
+            <button onclick="addChecklistItem()" class="px-4 py-2 rounded-xl bg-tealbrand-700 hover:bg-tealbrand-800 text-white text-sm font-semibold transition-colors" data-i18n="addBtn">Add</button>
+          </div>
+          <div id="checklist-container" class="space-y-1.5 max-h-80 overflow-y-auto pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Thai Phrases & Driver Cards -->
+        <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-5 space-y-4">
+          <h3 class="font-bold text-stone-900 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">💬</span>
+            <span data-i18n="phrasesTitle">Essential Thai Phrases & Driver Cards</span>
+          </h3>
+          <div id="phrases-container" class="space-y-2.5 max-h-96 overflow-y-auto pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ADD DESTINATION MODAL ==================== -->
+  <div id="add-modal" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+        <h3 class="text-lg font-bold text-stone-900" data-i18n="modalAddTitle">Add Destination</h3>
+        <button onclick="closeAddModal()" class="w-8 h-8 rounded-lg hover:bg-stone-100 flex items-center justify-center text-stone-500">✕</button>
+      </div>
+
+      <!-- Modal Mode Tabs -->
+      <div class="flex border-b border-stone-200 px-5 gap-4">
+        <button id="modal-tab-quick" onclick="switchModalTab('quick')" class="py-2.5 text-sm font-semibold border-b-2 border-tealbrand-700 text-tealbrand-700" data-i18n="quickAddTab">Quick Add Popular</button>
+        <button id="modal-tab-custom" onclick="switchModalTab('custom')" class="py-2.5 text-sm font-semibold border-b-2 border-transparent text-stone-500" data-i18n="customAddTab">Custom Place</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1 space-y-4">
+        <!-- Day Selector Shared -->
+        <div class="flex items-center gap-3 bg-cream p-3 rounded-xl border border-stone-200/70">
+          <label class="text-xs font-semibold text-stone-700 shrink-0" data-i18n="assignDay">Add to Day:</label>
+          <select id="modal-day-select" class="flex-1 bg-white border border-stone-200 rounded-lg px-3 py-1.5 text-sm font-medium text-stone-800 focus:outline-none focus:border-tealbrand-600">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+
+        <!-- Quick Add List -->
+        <div id="modal-quick-panel" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Custom Add Form -->
+        <div id="modal-custom-panel" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-semibold text-stone-600 block mb-1" data-i18n="nameEn">Place Name (EN)</label>
+              <input id="custom-name-en" type="text" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-tealbrand-600" placeholder="e.g., After You Dessert Cafe">
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-stone-600 block mb-1" data-i18n="nameZh">Place Name (繁中 optional)</label>
+              <input id="custom-name-zh" type="text" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-tealbrand-600" placeholder="例如：After You 甜品店">
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-semibold text-stone-600 block mb-1" data-i18n="categoryLabel">Category</label>
+              <select id="custom-category" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm bg-white focus:outline-none focus:border-tealbrand-600">
+                <option value="attraction">Attraction / 景點</option>
+                <option value="shopping">Shopping / 購物</option>
+                <option value="food">Food & Dining / 美食</option>
+                <option value="park">Park & Relax / 公園</option>
+                <option value="family">Family Fun / 親子</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-stone-600 block mb-1" data-i18n="timeLabel">Time</label>
+              <input id="custom-time" type="text" value="14:00" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-tealbrand-600" placeholder="14:00">
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-stone-600 block mb-1" data-i18n="notesLabel">Notes</label>
+            <input id="custom-notes" type="text" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-tealbrand-600" placeholder="Optional tips or reservation info">
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs font-semibold text-stone-600" data-i18n="pickMapHint">Click map to pick coordinates</label>
+              <span class="text-[11px] text-stone-400" id="picked-coords-label">13.7367, 100.5600</span>
+            </div>
+            <div id="picker-map" class="w-full h-48 rounded-xl border border-stone-200 z-10"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] font-semibold text-stone-500 block mb-1">Latitude</label>
+              <input id="custom-lat" type="number" step="0.0001" value="13.7367" onchange="syncPickerFromInputs()" class="w-full px-3 py-1.5 rounded-lg border border-stone-200 text-xs">
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-stone-500 block mb-1">Longitude</label>
+              <input id="custom-lng" type="number" step="0.0001" value="100.5600" onchange="syncPickerFromInputs()" class="w-full px-3 py-1.5 rounded-lg border border-stone-200 text-xs">
+            </div>
+          </div>
+          <button onclick="saveCustomDestination()" class="w-full py-2.5 rounded-xl bg-tealbrand-700 hover:bg-tealbrand-800 text-white font-semibold text-sm shadow-sm transition-colors" data-i18n="saveCustomBtn">
+            Save Destination to Itinerary
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RESET CONFIRMATION MODAL ==================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 space-y-4">
+      <h3 class="text-lg font-bold text-stone-900" data-i18n="resetConfirmTitle">Reset Itinerary?</h3>
+      <p class="text-sm text-stone-600" data-i18n="resetConfirmDesc">This will restore the default Bangkok family itinerary. Your custom stops will be replaced.</p>
+      <div class="flex gap-2 justify-end pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-semibold" data-i18n="cancel">Cancel</button>
+        <button onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold" data-i18n="resetConfirmBtn">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULL-SCREEN DRIVER CARD MODAL ==================== -->
+  <div id="driver-modal" class="fixed inset-0 z-50 hidden bg-tealbrand-900 text-white flex flex-col items-center justify-center p-6 text-center">
+    <button onclick="closeDriverCard()" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-xl">✕</button>
+    <div class="max-w-xl w-full space-y-6">
+      <div id="driver-label" class="text-sm uppercase tracking-widest text-tealbrand-100 font-semibold">Show to Taxi Driver</div>
+      <div id="driver-thai" class="text-3xl sm:text-5xl font-bold leading-snug">โรงแรมโอ๊ควูดสวีทกรุงเทพ</div>
+      <div id="driver-sub" class="text-base sm:text-lg text-white/85 leading-relaxed">20 Soi Sukhumvit 24, Khlong Tan, Khlong Toei, Bangkok 10110</div>
+      <div class="pt-4 flex justify-center gap-3">
+        <button id="driver-copy-btn" class="px-6 py-3 rounded-xl bg-white text-tealbrand-900 font-bold text-sm hover:bg-stone-100 transition-colors" data-i18n="copyThaiBtn">Copy Thai Address</button>
+        <button onclick="closeDriverCard()" class="px-6 py-3 rounded-xl bg-white/15 text-white font-semibold text-sm hover:bg-white/25 transition-colors" data-i18n="close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden bg-stone-900 text-white px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-lg toast-animate">
+    Copied!
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // Fixed Landmarks
+    const HOTEL = {
+      nameEn: 'Oakwood Suites Bangkok',
+      nameZh: '曼谷橡樹套房酒店',
+      thai: 'โรงแรมโอ๊ควูดสวีทกรุงเทพ',
+      address: '20 Soi Sukhumvit 24, Sukhumvit Road, Khlong Tan, Khlong Toei, Bangkok 10110, Thailand',
+      lat: 13.7291,
+      lng: 100.5692
+    };
+
+    const AIRPORT = {
+      nameEn: 'Suvarnabhumi Airport (BKK)',
+      nameZh: '曼谷素萬那普國際機場 (BKK)',
+      lat: 13.6900,
+      lng: 100.7501
+    };
+
+    const DAY_META = [
+      { id: 1, color: '#0F766E', en: 'Day 1 · Dec 28 (Arrival)', zh: '第 1 天 · 12/28 (抵達)' },
+      { id: 2, color: '#D97706', en: 'Day 2 · Dec 29 (Old Town)', zh: '第 2 天 · 12/29 (古城)' },
+      { id: 3, color: '#2563EB', en: 'Day 3 · Dec 30 (Siam & Family)', zh: '第 3 天 · 12/30 (暹羅親子)' },
+      { id: 4, color: '#9333EA', en: 'Day 4 · Dec 31 (NYE River)', zh: '第 4 天 · 12/31 (跨年河畔)' },
+      { id: 5, color: '#E11D48', en: 'Day 5 · Jan 1 (Departure)', zh: '第 5 天 · 1/1 (返程)' },
+    ];
+
+    const CATEGORY_META = {
+      attraction: { en: 'Attraction', zh: '景點', icon: '🏛️', bg: 'bg-purple-50 text-purple-700' },
+      shopping: { en: 'Shopping', zh: '購物', icon: '🛍️', bg: 'bg-amber-50 text-amber-700' },
+      food: { en: 'Food & Dining', zh: '美食', icon: '🍜', bg: 'bg-orange-50 text-orange-700' },
+      park: { en: 'Park & Relax', zh: '公園休憩', icon: '🌿', bg: 'bg-emerald-50 text-emerald-700' },
+      family: { en: 'Family Fun', zh: '親子玩樂', icon: '🐠', bg: 'bg-sky-50 text-sky-700' },
+    };
+
+    // Default starter itinerary
+    const DEFAULT_ITINERARY = [
+      {
+        id: 'd1-1', day: 1, time: '16:30', category: 'park',
+        nameEn: 'Benchasiri Park', nameZh: '班哲希利公園',
+        notesEn: 'Relaxing lakeside park right beside the hotel after check-in.',
+        notesZh: '入住後散步好去處，就在酒店旁邊，有湖景與兒童遊樂場。',
+        lat: 13.7306, lng: 100.5678
+      },
+      {
+        id: 'd1-2', day: 1, time: '18:00', category: 'shopping',
+        nameEn: 'EmQuartier & EmSphere', nameZh: 'EmQuartier 與 EmSphere 商場',
+        notesEn: 'Easy family dinner & dessert steps from BTS Phrom Phong.',
+        notesZh: '澎蓬站直達的旗艦商場，適合輕鬆享用第一頓晚餐與甜品。',
+        lat: 13.7313, lng: 100.5698
+      },
+      {
+        id: 'd2-1', day: 2, time: '09:30', category: 'attraction',
+        nameEn: 'Grand Palace & Wat Phra Kaew', nameZh: '大皇宮與玉佛寺',
+        notesEn: 'Go early to beat the heat; dress modestly (shoulders & knees covered).',
+        notesZh: '建議早點出發避開人潮與高溫；服裝需遮蓋肩膀與膝蓋。',
+        lat: 13.7500, lng: 100.4913
+      },
+      {
+        id: 'd2-2', day: 2, time: '12:00', category: 'attraction',
+        nameEn: 'Wat Pho (Reclining Buddha)', nameZh: '臥佛寺',
+        notesEn: 'Famous giant reclining Buddha & traditional Thai massage school.',
+        notesZh: '欣賞壯觀的巨型臥佛，周邊亦有正宗泰式按摩學校。',
+        lat: 13.7465, lng: 100.4927
+      },
+      {
+        id: 'd2-3', day: 2, time: '18:00', category: 'food',
+        nameEn: 'Jodd Fairs Night Market', nameZh: '喬德夜市 (Jodd Fairs)',
+        notesEn: 'Volcano pork ribs, mango sticky rice, and lively evening vibe.',
+        notesZh: '必試火山排骨與芒果糯米飯，感受熱鬧的曼谷夜市氣氛。',
+        lat: 13.7568, lng: 100.5665
+      },
+      {
+        id: 'd3-1', day: 3, time: '10:30', category: 'family',
+        nameEn: 'SEA LIFE Bangkok Ocean World', nameZh: '暹羅海洋世界',
+        notesEn: 'Inside Siam Paragon basement—cool, indoor, great for the whole family.',
+        notesZh: '位於暹羅百麗宮地庫，冷氣充足非常適合親子同遊。',
+        lat: 13.7457, lng: 100.5350
+      },
+      {
+        id: 'd3-2', day: 3, time: '13:30', category: 'shopping',
+        nameEn: 'Siam Paragon & centralwOrld', nameZh: '暹羅百麗宮與中央世界',
+        notesEn: 'Lunch, Thai souvenirs, and family shopping in the heart of Siam.',
+        notesZh: '曼谷市中心最強購物圈，午餐、手信與逛街一站式搞定。',
+        lat: 13.7466, lng: 100.5393
+      },
+      {
+        id: 'd3-3', day: 3, time: '16:30', category: 'attraction',
+        nameEn: 'Mahanakhon SkyWalk', nameZh: '大京都大廈高空玻璃棧道',
+        notesEn: 'Golden-hour sunset views over the Bangkok skyline.',
+        notesZh: '傍晚時分欣賞 360 度曼谷日落與高空玻璃棧道景觀。',
+        lat: 13.7235, lng: 100.5284
+      },
+      {
+        id: 'd4-1', day: 4, time: '11:00', category: 'shopping',
+        nameEn: 'Terminal 21 Asok', nameZh: 'Terminal 21 航站商場',
+        notesEn: 'Fun airport-themed floors and super affordable Pier 21 food court.',
+        notesZh: '機場主題樓層設計有趣，樓上美食廣場性價比極高。',
+        lat: 13.7377, lng: 100.5603
+      },
+      {
+        id: 'd4-2', day: 4, time: '17:30', category: 'attraction',
+        nameEn: 'ICONSIAM (NYE Countdown)', nameZh: 'ICONSIAM 暹羅天地 (跨年倒數)',
+        notesEn: 'Take the Chao Phraya ferry; indoor floating market & river fireworks.',
+        notesZh: '乘搭免費接駁船過河，室內水上市場加昭披耶河跨年煙花！',
+        lat: 13.7267, lng: 100.5105
+      },
+      {
+        id: 'd5-1', day: 5, time: '10:00', category: 'food',
+        nameEn: 'Prom Phong Brunch & Last-Min Souvenirs', nameZh: '澎蓬區早午餐與最後掃貨',
+        notesEn: 'Relaxed morning near Oakwood Suites before heading to BKK for TG 606.',
+        notesZh: '退房前在酒店附近享受悠閒早午餐，中午出發前往機場乘搭 TG 606。',
+        lat: 13.7305, lng: 100.5702
+      }
+    ];
+
+    // Curated quick-add list
+    const CURATED_SPOTS = [
+      { nameEn: 'Chatuchak Weekend Market', nameZh: '恰圖恰週末市集', category: 'shopping', time: '10:00', lat: 13.7999, lng: 100.5506, notesEn: 'Iconic giant market for clothes, crafts, and snacks.', notesZh: '曼谷經典大型市集，服飾、手作與地道小食應有盡有。' },
+      { nameEn: 'Asiatique The Riverfront', nameZh: '河濱碼頭夜市', category: 'attraction', time: '17:30', lat: 13.7046, lng: 100.5034, notesEn: 'Riverside Ferris wheel, dinner, and open-air shopping.', notesZh: '河畔摩天輪與露天夜市，適合傍晚親子散步用餐。' },
+      { nameEn: 'Wat Arun (Temple of Dawn)', nameZh: '鄭王廟 (黎明寺)', category: 'attraction', time: '10:30', lat: 13.7437, lng: 100.4889, notesEn: 'Stunning porcelain-decorated temple across the river from Wat Pho.', notesZh: '與臥佛寺隔河相望的白色瓷磚佛塔，拍照極美。' },
+      { nameEn: 'Lumphini Park', nameZh: '倫披尼公園', category: 'park', time: '08:30', lat: 13.7314, lng: 100.5414, notesEn: 'Green oasis with paddle boats and famous monitor lizards.', notesZh: '市中心大公園，可划腳踏船並尋找著名的澤巨蜥。' },
+      { nameEn: 'Chinatown (Yaowarat Road)', nameZh: '唐人街 (耀華力路)', category: 'food', time: '18:30', lat: 13.7411, lng: 100.5082, notesEn: 'Legendary Bangkok street food heaven at night.', notesZh: '曼谷最著名的夜間街頭美食天堂。' },
+      { nameEn: 'Erawan Shrine', nameZh: '四面佛', category: 'attraction', time: '11:00', lat: 13.7442, lng: 100.5404, notesEn: 'Famous shrine right at the Ratchaprasong intersection.', notesZh: '香火鼎盛的曼谷四面佛，位於拉差帕頌路口。' },
+      { nameEn: 'Safari World Bangkok', nameZh: '曼谷賽福瑞野生動物園', category: 'family', time: '09:30', lat: 13.8686, lng: 100.7037, notesEn: 'Full-day drive-thru safari & marine park shows for families.', notesZh: '全天親子野生動物園與海洋動物表演，需預留大半天。' },
+      { nameEn: 'Jim Thompson House', nameZh: '金湯普森泰絲博物館', category: 'attraction', time: '14:00', lat: 13.7491, lng: 100.5284, notesEn: 'Traditional teakwood houses & peaceful tropical gardens.', notesZh: '傳統柚木建築與寧靜熱帶花園。' }
+    ];
+
+    // Default Packing Checklist
+    const DEFAULT_CHECKLIST = [
+      { id: 'c1', textEn: 'Passports (6+ months validity)', textZh: '護照（有效期6個月以上）', done: false },
+      { id: 'c2', textEn: 'Thailand eSIM / Roaming data', textZh: '泰國上網卡 / eSIM / 漫遊數據', done: false },
+      { id: 'c3', textEn: 'THB Cash (small notes for taxis/markets)', textZh: '泰銖現金（多備小額紙幣搭車及逛夜市）', done: false },
+      { id: 'c4', textEn: 'Universal travel plug adapter', textZh: '萬用轉插器', done: false },
+      { id: 'c5', textEn: 'Light summer clothes & temple outfit', textZh: '夏季透氣衣物及參觀寺廟長褲/長裙', done: false },
+      { id: 'c6', textEn: 'Sunscreen, sunglasses & hat', textZh: '防曬霜、太陽眼鏡及帽子', done: false },
+      { id: 'c7', textEn: 'Power bank & charging cables', textZh: '行動電源及充電線', done: false },
+      { id: 'c8', textEn: 'Install Grab & Bolt apps before flying', textZh: '出發前下載 Grab 及 Bolt 叫車 App', done: false },
+      { id: 'c9', textEn: 'Basic meds & mosquito repellent', textZh: '常用藥物及防蚊液', done: false },
+    ];
+
+    // Thai Phrases & Driver Cards
+    const THAI_PHRASES = [
+      {
+        en: 'Please take me to Oakwood Suites Bangkok (Sukhumvit 24)',
+        zh: '請載我去曼谷橡樹套房酒店（素坤逸 24 巷）',
+        thai: 'กรุณาไปที่ โรงแรมโอ๊ควูดสวีทกรุงเทพ ซอยสุขุมวิท 24 ครับ/ค่ะ',
+        phonetic: 'Ga-ru-na bpai tee Oakwood Suites Bangkok, Soi Sukhumvit 24',
+        sub: HOTEL.address
+      },
+      {
+        en: 'Please turn on the meter',
+        zh: '請打錶（跳錶計費）',
+        thai: 'กรุณาเปิดมิเตอร์ด้วยครับ/ค่ะ',
+        phonetic: 'Ga-ru-na bpert mi-ter duay krap/ka',
+        sub: 'Taxi meter request'
+      },
+      {
+        en: 'No spicy / A little spicy',
+        zh: '不要辣 / 微辣',
+        thai: 'ไม่เผ็ด / เผ็ดน้อย',
+        phonetic: 'Mai phet / Phet noi',
+        sub: 'Ordering food'
+      },
+      {
+        en: 'Thank you very much',
+        zh: '非常感謝',
+        thai: 'ขอบคุณมากครับ/ค่ะ',
+        phonetic: 'Khop khun mak krap/ka',
+        sub: 'Polite everyday phrase'
+      },
+      {
+        en: 'Where is the BTS Skytrain station?',
+        zh: '請問 BTS 輕軌站在哪裡？',
+        thai: 'สถานีรถไฟฟ้า BTS อยู่ที่ไหนครับ/ค่ะ',
+        phonetic: 'Sa-tha-nee rot-fai-faa BTS yoo tee nai?',
+        sub: 'Transit directions'
+      },
+      {
+        en: 'How much is this?',
+        zh: '這個多少錢？',
+        thai: 'อันนี้ราคาเท่าไหร่ครับ/ค่ะ',
+        phonetic: 'An nee raa-kaa thao-rai krap/ka',
+        sub: 'Shopping & markets'
+      }
+    ];
+
+    // Translations dictionary
+    const I18N = {
+      en: {
+        hdrTitle: 'Bangkok Family Trip',
+        hdrSubtitle: 'Dec 28, 2026 – Jan 1, 2027 · 5 Days 4 Nights',
+        syncConnecting: 'Syncing...',
+        syncLive: 'Live Synced',
+        syncOffline: 'Offline Mode',
+        tabItinerary: 'Itinerary & Map',
+        tabBookings: 'Bookings',
+        tabToolkit: 'Toolkit',
+        copyThaiShort: 'Copy Thai Addr',
+        addDestination: 'Add Stop',
+        resetBtn: 'Reset',
+        resetTitle: 'Reset to default itinerary',
+        allDays: 'All Days',
+        viewList: 'Itinerary List',
+        viewMap: 'Interactive Map',
+        mapTitle: 'Interactive Trip Map',
+        legendHotel: 'Hotel',
+        legendAirport: 'BKK',
+        fitBounds: 'Fit All',
+        fromHotel: 'from hotel',
+        fromPrev: 'from prev',
+        estTime: 'est.',
+        minDrive: 'min drive/BTS',
+        emptyDay: 'No stops planned for this day yet.',
+        emptyDayAction: 'Add your first stop',
+        bookingsHeading: 'Confirmed Bookings & Trip Summary',
+        bookingsSub: 'All flight and hotel details ready for offline viewing.',
+        outboundLabel: 'Outbound',
+        returnLabel: 'Return',
+        nonstop: 'Nonstop',
+        aircraft: 'Aircraft',
+        cabinClass: 'Class',
+        seat: 'Seat',
+        baggage: 'Baggage',
+        fareBasis: 'Fare Basis',
+        carbon: 'Carbon',
+        airline: 'Airline',
+        confirmed: 'Confirmed',
+        hotelSectionTitle: 'Accommodation · 4 Nights',
+        checkInOut: 'Check-in → Check-out',
+        fourNights: '4 nights',
+        roomType: 'Room Type',
+        roomValue: 'Executive Studio, 1 Room',
+        addressLabel: 'Address:',
+        taxiCardTitle: 'For Taxi Drivers',
+        taxiCardDesc: 'Copy the Thai name & address or show it full screen when taking a taxi or Grab.',
+        copyThaiBtn: 'Copy Thai Address',
+        showDriverFull: 'Show Full-Screen Card',
+        viewOnMap: 'View Hotel on Map →',
+        toolkitHeading: 'Travel Toolkit',
+        toolkitSub: 'Handy helpers for currency, packing, Thai phrases, and Bangkok transit.',
+        currTitle: 'THB ↔ HKD Converter',
+        transitTitle: 'Emergency & Bangkok Transit Tips',
+        touristPolice: 'Tourist Police (EN/ZH)',
+        emergencyNum: 'General Emergency',
+        tipBTS: '<strong>BTS Phrom Phong (E5):</strong> ~3 min walk from Oakwood Suites Bangkok. Direct line to Asok (Terminal 21), Siam, and Mo Chit.',
+        tipAirport: '<strong>From BKK Airport:</strong> Metered taxi from Level 1 takes ~40–60 min (~350–500 THB + tolls). Or Airport Rail Link to Makkasan/Phaya Thai.',
+        tipGrab: '<strong>Grab / Bolt Apps:</strong> Best for family rides to avoid traffic negotiation and easily pin your destination.',
+        checklistTitle: 'Family Packing Checklist',
+        addBtn: 'Add',
+        phrasesTitle: 'Essential Thai Phrases & Driver Cards',
+        modalAddTitle: 'Add Destination',
+        quickAddTab: 'Quick Add Popular',
+        customAddTab: 'Custom Place',
+        assignDay: 'Add to Day:',
+        nameEn: 'Place Name (EN)',
+        nameZh: 'Place Name (繁中 optional)',
+        categoryLabel: 'Category',
+        timeLabel: 'Time',
+        notesLabel: 'Notes',
+        pickMapHint: 'Click map to pick coordinates',
+        saveCustomBtn: 'Save Destination to Itinerary',
+        resetConfirmTitle: 'Reset Itinerary?',
+        resetConfirmDesc: 'This will restore the default Bangkok family itinerary. Your custom stops will be replaced.',
+        cancel: 'Cancel',
+        resetConfirmBtn: 'Reset',
+        close: 'Close',
+        showBtn: 'Show',
+        copyBtn: 'Copy',
+        copiedToast: 'Copied to clipboard!',
+        addedToast: 'Added to itinerary!',
+        removedToast: 'Removed from itinerary.',
+        resetToast: 'Itinerary reset to default.',
+        openGoogleMaps: 'Google Maps',
+        directions: 'Directions',
+        googleMapsBkk: 'BKK on Google Maps'
+      },
+      zh: {
+        hdrTitle: '曼谷家庭之旅',
+        hdrSubtitle: '2026年12月28日 – 2027年1月1日 · 5日4夜',
+        syncConnecting: '同步中...',
+        syncLive: '即時同步',
+        syncOffline: '離線模式',
+        tabItinerary: '行程與地圖',
+        tabBookings: '已確認預訂',
+        tabToolkit: '實用工具',
+        copyThaiShort: '複製泰文地址',
+        addDestination: '新增景點',
+        resetBtn: '重設',
+        resetTitle: '重設為預設行程',
+        allDays: '全部日期',
+        viewList: '行程清單',
+        viewMap: '互動地圖',
+        mapTitle: '互動行程地圖',
+        legendHotel: '酒店',
+        legendAirport: '機場',
+        fitBounds: '顯示全部',
+        fromHotel: '距酒店',
+        fromPrev: '距上站',
+        estTime: '預計',
+        minDrive: '分鐘車程/BTS',
+        emptyDay: '這一天尚未安排行程。',
+        emptyDayAction: '新增第一個景點',
+        bookingsHeading: '已確認預訂與行程摘要',
+        bookingsSub: '所有航班與酒店資料皆可隨時離線查閱。',
+        outboundLabel: '去程',
+        returnLabel: '回程',
+        nonstop: '直飛',
+        aircraft: '機型',
+        cabinClass: '艙等',
+        seat: '座位',
+        baggage: '行李',
+        fareBasis: '票價代碼',
+        carbon: '碳排放',
+        airline: '航空公司',
+        confirmed: '已確認',
+        hotelSectionTitle: '住宿資訊 · 4晚',
+        checkInOut: '入住 → 退房',
+        fourNights: '4 晚',
+        roomType: '房型',
+        roomValue: '行政一室房，1間房',
+        addressLabel: '地址：',
+        taxiCardTitle: '的士司機專用',
+        taxiCardDesc: '乘搭的士或 Grab 時，可一鍵複製泰文地址或全螢幕向司機展示。',
+        copyThaiBtn: '複製泰文地址',
+        showDriverFull: '全螢幕向司機展示',
+        viewOnMap: '在地圖上查看酒店 →',
+        toolkitHeading: '旅遊實用工具',
+        toolkitSub: '匯率換算、行李清單、常用泰語與曼谷交通貼士。',
+        currTitle: '泰銖 ↔ 港幣 匯率換算',
+        transitTitle: '緊急電話與曼谷交通貼士',
+        touristPolice: '旅遊警察 (英/中)',
+        emergencyNum: '緊急求助電話',
+        tipBTS: '<strong>BTS 澎蓬站 (E5)：</strong>距離曼谷橡樹套房酒店步行約 3 分鐘，可直達 Asok、Siam 及恰圖恰。',
+        tipAirport: '<strong>機場往市區：</strong>由 BKK 一樓乘搭打錶的士約 40–60 分鐘（約 350–500 泰銖加過路費），或搭機場快線。',
+        tipGrab: '<strong>Grab / Bolt 叫車 App：</strong>家庭出遊最方便，直接定位目的地免去溝通煩惱。',
+        checklistTitle: '家庭出發前行李清單',
+        addBtn: '新增',
+        phrasesTitle: '常用泰語與司機字卡',
+        modalAddTitle: '新增目的地',
+        quickAddTab: '快速加入熱門景點',
+        customAddTab: '自訂地點',
+        assignDay: '加入至日期：',
+        nameEn: '地點名稱 (英文)',
+        nameZh: '地點名稱 (繁中，選填)',
+        categoryLabel: '分類',
+        timeLabel: '預計時間',
+        notesLabel: '備註',
+        pickMapHint: '點擊地圖選擇座標',
+        saveCustomBtn: '儲存至行程',
+        resetConfirmTitle: '確定重設行程？',
+        resetConfirmDesc: '這將會還原為預設的曼谷家庭行程，您自行新增的地點將會被取代。',
+        cancel: '取消',
+        resetConfirmBtn: '確定重設',
+        close: '關閉',
+        showBtn: '展示',
+        copyBtn: '複製',
+        copiedToast: '已複製到剪貼簿！',
+        addedToast: '已新增至行程！',
+        removedToast: '已從行程移除。',
+        resetToast: '行程已重設為預設值。',
+        openGoogleMaps: 'Google 地圖',
+        directions: '路線導航',
+        googleMapsBkk: '在 Google 地圖查看機場'
+      }
+    };
+
+    // State
+    let currentLang = localStorage.getItem('bkk_lang') || 'en';
+    let selectedDay = 'all';
+    let itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+    let checklist = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+    let mainMap = null;
+    let mapLayers = { markers: [], polylines: [] };
+    let hotelMarker = null;
+    let airportMarker = null;
+    let pickerMap = null;
+    let pickerMarker = null;
+    let activeDriverText = '';
+    let currentSyncState = 'connecting'; // 'connecting' | 'live' | 'offline'
+
+    // Helper to update the header sync badge UI
+    function setSyncStatus(state) {
+      currentSyncState = state;
+      const badge = document.getElementById('sync-status');
+      const dot = document.getElementById('sync-dot');
+      const text = document.getElementById('sync-text');
+      if (!badge || !dot || !text) return;
+
+      const dict = I18N[currentLang];
+      if (state === 'live') {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 transition-all';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        text.textContent = dict.syncLive;
+      } else if (state === 'connecting') {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 transition-all';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
+        text.textContent = dict.syncConnecting;
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stone-100 text-stone-600 border border-stone-200 transition-all';
+        dot.className = 'w-2 h-2 rounded-full bg-stone-400';
+        text.textContent = dict.syncOffline;
+      }
+    }
+
+    // Utility: Haversine Distance (km)
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function estimateMinutes(km) {
+      if (km < 0.8) return Math.max(4, Math.round(km * 12)); // walking/short ride
+      return Math.max(8, Math.round(km * 3.8 + 5)); // rough Bangkok traffic/BTS blend
+    }
+
+    function getDayColor(dayId) {
+      const found = DAY_META.find(d => d.id === Number(dayId));
+      return found ? found.color : '#0F766E';
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(I18N[currentLang].copiedToast);
+      } catch (err) {
+        showToast('Copy failed');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyThaiAddress() {
+      copyText(`${HOTEL.thai} (${HOTEL.address})`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    function saveItinerary() {
+      if (window._saveTripToCloud) {
+        window._saveTripToCloud({ itinerary });
+      }
+    }
+
+    function saveChecklist() {
+      if (window._saveTripToCloud) {
+        window._saveTripToCloud({ checklist });
+      }
+    }
+
+    // Callback invoked by the Firebase module when remote updates arrive
+    window._applyRemoteTripData = function(data) {
+      if (Array.isArray(data.itinerary)) {
+        itinerary = data.itinerary;
+        renderItinerary();
+        updateMap();
+      }
+      if (Array.isArray(data.checklist)) {
+        checklist = data.checklist;
+        renderChecklist();
+      }
+    };
+
+    // ==================== LANGUAGE ====================
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('bkk_lang', lang);
+
+      const enBtn = document.getElementById('lang-en');
+      const zhBtn = document.getElementById('lang-zh');
+      if (lang === 'en') {
+        enBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-full bg-tealbrand-700 text-white shadow-sm transition-all';
+        zhBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-full text-stone-600 hover:text-stone-900 transition-all';
+      } else {
+        zhBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-full bg-tealbrand-700 text-white shadow-sm transition-all';
+        enBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-full text-stone-600 hover:text-stone-900 transition-all';
+      }
+
+      const dict = I18N[lang];
+      document.getElementById('hdr-title').textContent = dict.hdrTitle;
+      document.getElementById('hdr-subtitle').textContent = dict.hdrSubtitle;
+      document.getElementById('strip-hotel-name').textContent = lang === 'en' ? HOTEL.nameEn : HOTEL.nameZh;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      document.getElementById('new-check-item').placeholder = lang === 'en' ? 'Add packing item...' : '新增行李項目...';
+
+      renderDayPills();
+      renderItinerary();
+      updateMap();
+      renderChecklist();
+      renderPhrases();
+      renderModalDayOptions();
+      renderQuickAddList();
+      setSyncStatus(currentSyncState);
+    }
+
+    // ==================== TABS & MOBILE VIEW ====================
+    function switchTab(tab) {
+      ['itinerary', 'bookings', 'toolkit'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          btn.className = 'nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-tealbrand-700 text-tealbrand-700 transition-colors whitespace-nowrap';
+        } else {
+          btn.className = 'nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition-colors whitespace-nowrap';
+        }
+      });
+      if (tab === 'itinerary' && mainMap) {
+        setTimeout(() => mainMap.invalidateSize(), 150);
+      }
+    }
+
+    function setMobileView(view) {
+      const listPanel = document.getElementById('itinerary-panel');
+      const mapPanel = document.getElementById('map-panel');
+      const btnList = document.getElementById('mob-view-list');
+      const btnMap = document.getElementById('mob-view-map');
+      if (view === 'list') {
+        listPanel.classList.remove('hidden');
+        mapPanel.classList.add('hidden');
+        btnList.className = 'flex-1 py-2 text-xs font-semibold rounded-lg bg-white text-stone-900 shadow-sm transition-all';
+        btnMap.className = 'flex-1 py-2 text-xs font-semibold rounded-lg text-stone-600 transition-all';
+      } else {
+        listPanel.classList.add('hidden');
+        mapPanel.classList.remove('hidden');
+        btnMap.className = 'flex-1 py-2 text-xs font-semibold rounded-lg bg-white text-stone-900 shadow-sm transition-all';
+        btnList.className = 'flex-1 py-2 text-xs font-semibold rounded-lg text-stone-600 transition-all';
+        if (mainMap) setTimeout(() => mainMap.invalidateSize(), 120);
+      }
+    }
+
+    // ==================== DAY PILLS ====================
+    function renderDayPills() {
+      const container = document.getElementById('day-pills');
+      const dict = I18N[currentLang];
+      let html = `<button onclick="selectDay('all')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+        selectedDay === 'all' ? 'bg-tealbrand-800 text-white shadow-sm' : 'bg-white border border-stone-200 text-stone-600 hover:bg-stone-50'
+      }">${dict.allDays}</button>`;
+
+      DAY_META.forEach(d => {
+        const isActive = selectedDay === d.id;
+        html += `<button onclick="selectDay(${d.id})" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+          isActive ? 'text-white shadow-sm' : 'bg-white border border-stone-200 text-stone-600 hover:bg-stone-50'
+        }" style="${isActive ? `background-color:${d.color}` : ''}">
+          <span class="w-2 h-2 rounded-full ${isActive ? 'bg-white' : ''}" style="${!isActive ? `background-color:${d.color}` : ''}"></span>
+          ${currentLang === 'en' ? d.en : d.zh}
+        </button>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function selectDay(day) {
+      selectedDay = day;
+      renderDayPills();
+      renderItinerary();
+      updateMap();
+    }
+
+    // ==================== ITINERARY RENDER ====================
+    function renderItinerary() {
+      const container = document.getElementById('itinerary-list');
+      const dict = I18N[currentLang];
+      const daysToShow = selectedDay === 'all' ? DAY_META : DAY_META.filter(d => d.id === selectedDay);
+      let html = '';
+
+      daysToShow.forEach(dayObj => {
+        const stops = itinerary.filter(item => item.day === dayObj.id);
+        html += `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between px-1">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full" style="background-color:${dayObj.color}"></span>
+                <h3 class="text-sm font-bold text-stone-900">${currentLang === 'en' ? dayObj.en : dayObj.zh}</h3>
+                <span class="text-xs text-stone-400 font-medium">${stops.length}</span>
+              </div>
+              <button onclick="openAddModal(${dayObj.id})" class="text-xs font-semibold text-tealbrand-700 hover:underline">+ ${dict.addDestination}</button>
+            </div>
+        `;
+
+        if (stops.length === 0) {
+          html += `
+            <div class="bg-white rounded-2xl border border-dashed border-stone-300 p-6 text-center space-y-2">
+              <p class="text-xs sm:text-sm text-stone-500">${dict.emptyDay}</p>
+              <button onclick="openAddModal(${dayObj.id})" class="text-xs font-semibold text-tealbrand-700 hover:underline">${dict.emptyDayAction}</button>
+            </div>
+          `;
+        } else {
+          stops.forEach((stop, idx) => {
+            const cat = CATEGORY_META[stop.category] || CATEGORY_META.attraction;
+            const distHotel = haversineKm(HOTEL.lat, HOTEL.lng, stop.lat, stop.lng);
+            const estHotel = estimateMinutes(distHotel);
+            let prevHtml = '';
+            if (idx > 0) {
+              const prev = stops[idx - 1];
+              const dPrev = haversineKm(prev.lat, prev.lng, stop.lat, stop.lng);
+              prevHtml = `<span>• ${dPrev.toFixed(1)} km ${dict.fromPrev}</span>`;
+            }
+
+            const title = currentLang === 'en' ? stop.nameEn : (stop.nameZh || stop.nameEn);
+            const notes = currentLang === 'en' ? (stop.notesEn || stop.notesZh || '') : (stop.notesZh || stop.notesEn || '');
+
+            html += `
+              <div id="card-${stop.id}" onclick="focusOnStop('${stop.id}')" class="bg-white rounded-2xl border border-stone-200/80 shadow-sm hover:shadow-md transition-all p-3.5 sm:p-4 cursor-pointer">
+                <div class="flex items-start gap-3">
+                  <div class="w-7 h-7 rounded-full text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-sm" style="background-color:${dayObj.color}">
+                    ${idx + 1}
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="flex items-center flex-wrap gap-1.5 mb-1">
+                          <span class="text-xs font-bold text-stone-700">${stop.time || ''}</span>
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ${cat.bg}">
+                            ${cat.icon} ${currentLang === 'en' ? cat.en : cat.zh}
+                          </span>
+                        </div>
+                        <h4 class="font-bold text-stone-900 text-sm sm:text-base leading-snug">${title}</h4>
+                      </div>
+                      <button onclick="event.stopPropagation(); removeStop('${stop.id}')" class="text-stone-400 hover:text-red-600 p-1 rounded-lg hover:bg-red-50 transition-colors shrink-0" title="Remove">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                      </button>
+                    </div>
+                    ${notes ? `<p class="text-xs text-stone-600 mt-1.5 leading-relaxed">${notes}</p>` : ''}
+                    <div class="flex flex-wrap items-center justify-between gap-2 mt-3 pt-2.5 border-t border-stone-100">
+                      <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-stone-500">
+                        <span class="text-tealbrand-700 font-semibold">${distHotel.toFixed(1)} km ${dict.fromHotel}</span>
+                        <span>(~${estHotel} ${dict.minDrive})</span>
+                        ${prevHtml}
+                      </div>
+                      <div class="flex items-center gap-1" onclick="event.stopPropagation()">
+                        <a href="https://www.google.com/maps/search/?api=1&query=${stop.lat},${stop.lng}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 px-2 py-1 rounded-lg bg-stone-50 hover:bg-tealbrand-50 text-tealbrand-700 border border-stone-200 text-[11px] font-semibold transition-colors" title="${dict.openGoogleMaps}">
+                          📍 <span class="hidden sm:inline">${dict.openGoogleMaps}</span>
+                        </a>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=${stop.lat},${stop.lng}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 px-2 py-1 rounded-lg bg-tealbrand-50 hover:bg-tealbrand-100 text-tealbrand-800 border border-tealbrand-200 text-[11px] font-semibold transition-colors" title="${dict.directions}">
+                          🧭 <span class="hidden sm:inline">${dict.directions}</span>
+                        </a>
+                        <button onclick="moveStop('${stop.id}', -1)" ${idx === 0 ? 'disabled class="opacity-30 p-1"' : 'class="p-1 rounded-lg hover:bg-stone-100 text-stone-600"'}>↑</button>
+                        <button onclick="moveStop('${stop.id}', 1)" ${idx === stops.length - 1 ? 'disabled class="opacity-30 p-1"' : 'class="p-1 rounded-lg hover:bg-stone-100 text-stone-600"'}>↓</button>
+                        <select onchange="changeStopDay('${stop.id}', this.value)" class="text-[11px] bg-stone-50 border border-stone-200 rounded-lg px-1.5 py-0.5 text-stone-700 focus:outline-none">
+                          ${DAY_META.map(d => `<option value="${d.id}" ${d.id === stop.day ? 'selected' : ''}>D${d.id}</option>`).join('')}
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          });
+        }
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // ==================== MAP (LEAFLET) ====================
+    function initMap() {
+      mainMap = L.map('main-map', { zoomControl: true }).setView([HOTEL.lat, HOTEL.lng], 13);
+
+      // Free Esri ArcGIS public tile layers (no API key required)
+      const esriStreet = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 19
+      });
+      const esriTopo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 19
+      });
+      const esriSatellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 19
+      });
+
+      esriStreet.addTo(mainMap);
+      L.control.layers({
+        'Street Map': esriStreet,
+        'Topographic': esriTopo,
+        'Satellite': esriSatellite
+      }, null, { position: 'topright' }).addTo(mainMap);
+
+      // Hotel Pin
+      const hotelIcon = L.divIcon({
+        className: '',
+        html: `<div class="custom-pin" style="width:36px;height:36px;background:#D97706;font-size:17px;">🏨</div>`,
+        iconSize: [36, 36],
+        iconAnchor: [18, 18]
+      });
+      hotelMarker = L.marker([HOTEL.lat, HOTEL.lng], { icon: hotelIcon, zIndexOffset: 1000 })
+        .addTo(mainMap)
+        .bindPopup(`
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold text-amberbrand-600 uppercase">Your Hotel</div>
+            <div class="font-bold text-stone-900 text-sm">${HOTEL.nameEn}</div>
+            <div class="text-xs text-stone-600">${HOTEL.nameZh}</div>
+            <div class="text-[11px] text-tealbrand-700 font-medium">${HOTEL.thai}</div>
+            <div class="flex items-center gap-2 pt-1.5 border-t border-stone-100">
+              <a href="https://www.google.com/maps/search/?api=1&query=${HOTEL.lat},${HOTEL.lng}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-tealbrand-700 hover:underline">📍 Google Maps</a>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=${HOTEL.lat},${HOTEL.lng}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-tealbrand-700 hover:underline">🧭 Directions</a>
+            </div>
+          </div>
+        `);
+
+      // Airport Pin
+      const airportIcon = L.divIcon({
+        className: '',
+        html: `<div class="custom-pin" style="width:32px;height:32px;background:#334155;font-size:15px;">✈</div>`,
+        iconSize: [32, 32],
+        iconAnchor: [16, 16]
+      });
+      airportMarker = L.marker([AIRPORT.lat, AIRPORT.lng], { icon: airportIcon, zIndexOffset: 900 })
+        .addTo(mainMap)
+        .bindPopup(`
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Airport</div>
+            <div class="font-bold text-stone-900 text-sm">${AIRPORT.nameEn}</div>
+            <div class="text-xs text-stone-600">${haversineKm(HOTEL.lat, HOTEL.lng, AIRPORT.lat, AIRPORT.lng).toFixed(1)} km from hotel</div>
+            <div class="flex items-center gap-2 pt-1.5 border-t border-stone-100">
+              <a href="https://www.google.com/maps/search/?api=1&query=${AIRPORT.lat},${AIRPORT.lng}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-tealbrand-700 hover:underline">📍 Google Maps</a>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=${AIRPORT.lat},${AIRPORT.lng}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-tealbrand-700 hover:underline">🧭 Directions</a>
+            </div>
+          </div>
+        `);
+
+      updateMap();
+    }
+
+    function updateMap() {
+      if (!mainMap) return;
+      mapLayers.markers.forEach(m => mainMap.removeLayer(m));
+      mapLayers.polylines.forEach(p => mainMap.removeLayer(p));
+      mapLayers.markers = [];
+      mapLayers.polylines = [];
+
+      const daysToShow = selectedDay === 'all' ? DAY_META : DAY_META.filter(d => d.id === selectedDay);
+      const dict = I18N[currentLang];
+
+      daysToShow.forEach(dayObj => {
+        const stops = itinerary.filter(s => s.day === dayObj.id);
+        const coords = [];
+
+        stops.forEach((stop, idx) => {
+          coords.push([stop.lat, stop.lng]);
+          const distHotel = haversineKm(HOTEL.lat, HOTEL.lng, stop.lat, stop.lng);
+          const est = estimateMinutes(distHotel);
+          const cat = CATEGORY_META[stop.category] || CATEGORY_META.attraction;
+          const title = currentLang === 'en' ? stop.nameEn : (stop.nameZh || stop.nameEn);
+
+          const icon = L.divIcon({
+            className: '',
+            html: `<div class="custom-pin" style="width:28px;height:28px;background:${dayObj.color};">${idx + 1}</div>`,
+            iconSize: [28, 28],
+            iconAnchor: [14, 14]
+          });
+
+          const marker = L.marker([stop.lat, stop.lng], { icon })
+            .addTo(mainMap)
+            .bindPopup(`
+              <div class="space-y-1.5 min-w-[190px]">
+                <div class="text-[11px] font-bold uppercase" style="color:${dayObj.color}">D${dayObj.id} · ${stop.time || ''}</div>
+                <div class="font-bold text-stone-900 text-sm">${title}</div>
+                <div class="text-xs text-stone-600">${cat.icon} ${currentLang === 'en' ? cat.en : cat.zh}</div>
+                <div class="text-xs font-semibold text-tealbrand-700 pt-0.5">${distHotel.toFixed(1)} km ${dict.fromHotel} (~${est} ${dict.minDrive})</div>
+                <div class="flex items-center gap-2 pt-1.5 border-t border-stone-100">
+                  <a href="https://www.google.com/maps/search/?api=1&query=${stop.lat},${stop.lng}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-tealbrand-700 hover:underline">📍 ${dict.openGoogleMaps}</a>
+                  <a href="https://www.google.com/maps/dir/?api=1&destination=${stop.lat},${stop.lng}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-tealbrand-700 hover:underline">🧭 ${dict.directions}</a>
+                </div>
+              </div>
+            `);
+
+          marker.stopId = stop.id;
+          marker.on('click', () => {
+            const card = document.getElementById(`card-${stop.id}`);
+            if (card) {
+              card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              card.classList.remove('card-highlight');
+              void card.offsetWidth;
+              card.classList.add('card-highlight');
+            }
+          });
+          mapLayers.markers.push(marker);
+        });
+
+        if (coords.length > 1) {
+          const line = L.polyline(coords, {
+            color: dayObj.color,
+            weight: 3.5,
+            opacity: 0.75,
+            dashArray: '6, 8'
+          }).addTo(mainMap);
+          mapLayers.polylines.push(line);
+        }
+      });
+
+      fitMapBounds();
+    }
+
+    function fitMapBounds() {
+      if (!mainMap) return;
+      const pts = [[HOTEL.lat, HOTEL.lng]];
+      mapLayers.markers.forEach(m => pts.push([m.getLatLng().lat, m.getLatLng().lng]));
+      if (pts.length > 1) {
+        mainMap.fitBounds(pts, { padding: [42, 42], maxZoom: 14 });
+      } else {
+        mainMap.setView([HOTEL.lat, HOTEL.lng], 13);
+      }
+    }
+
+    function focusOnHotel() {
+      setMobileView('map');
+      setTimeout(() => {
+        if (mainMap && hotelMarker) {
+          mainMap.invalidateSize();
+          mainMap.flyTo([HOTEL.lat, HOTEL.lng], 15);
+          hotelMarker.openPopup();
+        }
+      }, 150);
+    }
+
+    function focusOnStop(id) {
+      const stop = itinerary.find(s => s.id === id);
+      if (!stop || !mainMap) return;
+      if (window.innerWidth < 1024) setMobileView('map');
+      setTimeout(() => {
+        mainMap.invalidateSize();
+        mainMap.flyTo([stop.lat, stop.lng], 14, { duration: 0.6 });
+        const marker = mapLayers.markers.find(m => m.stopId === id);
+        if (marker) marker.openPopup();
+      }, 120);
+    }
+
+    // ==================== CRUD ACTIONS ====================
+    function removeStop(id) {
+      itinerary = itinerary.filter(s => s.id !== id);
+      saveItinerary();
+      renderItinerary();
+      updateMap();
+      showToast(I18N[currentLang].removedToast);
+    }
+
+    function moveStop(id, direction) {
+      const stop = itinerary.find(s => s.id === id);
+      if (!stop) return;
+      const sameDay = itinerary.filter(s => s.day === stop.day);
+      const idx = sameDay.findIndex(s => s.id === id);
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= sameDay.length) return;
+
+      const globalA = itinerary.findIndex(s => s.id === id);
+      const globalB = itinerary.findIndex(s => s.id === sameDay[targetIdx].id);
+      [itinerary[globalA], itinerary[globalB]] = [itinerary[globalB], itinerary[globalA]];
+      saveItinerary();
+      renderItinerary();
+      updateMap();
+    }
+
+    function changeStopDay(id, newDay) {
+      const stop = itinerary.find(s => s.id === id);
+      if (!stop) return;
+      stop.day = Number(newDay);
+      saveItinerary();
+      renderItinerary();
+      updateMap();
+    }
+
+    // Reset Modal
+    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+    function confirmReset() {
+      itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+      saveItinerary();
+      closeResetModal();
+      renderItinerary();
+      updateMap();
+      showToast(I18N[currentLang].resetToast);
+    }
+
+    // ==================== ADD MODAL ====================
+    function renderModalDayOptions(preselect) {
+      const sel = document.getElementById('modal-day-select');
+      const targetDay = preselect || (selectedDay === 'all' ? 1 : selectedDay);
+      sel.innerHTML = DAY_META.map(d =>
+        `<option value="${d.id}" ${d.id === targetDay ? 'selected' : ''}>${currentLang === 'en' ? d.en : d.zh}</option>`
+      ).join('');
+    }
+
+    function renderQuickAddList() {
+      const container = document.getElementById('modal-quick-panel');
+      container.innerHTML = CURATED_SPOTS.map((spot, i) => {
+        const cat = CATEGORY_META[spot.category];
+        const dist = haversineKm(HOTEL.lat, HOTEL.lng, spot.lat, spot.lng).toFixed(1);
+        return `
+          <div class="border border-stone-200 rounded-xl p-3 flex flex-col justify-between gap-2 hover:border-tealbrand-600 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${cat.bg}">${cat.icon} ${currentLang === 'en' ? cat.en : cat.zh}</span>
+                <span class="text-[11px] text-stone-400">${dist} km</span>
+              </div>
+              <div class="font-bold text-sm text-stone-900 mt-1.5">${currentLang === 'en' ? spot.nameEn : spot.nameZh}</div>
+              <p class="text-[11px] text-stone-500 mt-0.5">${currentLang === 'en' ? spot.notesEn : spot.notesZh}</p>
+            </div>
+            <button onclick="addCuratedSpot(${i})" class="w-full py-1.5 rounded-lg bg-tealbrand-50 hover:bg-tealbrand-700 text-tealbrand-700 hover:text-white text-xs font-semibold transition-colors">
+              + ${I18N[currentLang].addDestination}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openAddModal(dayPreselect) {
+      renderModalDayOptions(dayPreselect);
+      renderQuickAddList();
+      document.getElementById('add-modal').classList.remove('hidden');
+      switchModalTab('quick');
+    }
+
+    function closeAddModal() {
+      document.getElementById('add-modal').classList.add('hidden');
+    }
+
+    function switchModalTab(tab) {
+      const qTab = document.getElementById('modal-tab-quick');
+      const cTab = document.getElementById('modal-tab-custom');
+      const qPanel = document.getElementById('modal-quick-panel');
+      const cPanel = document.getElementById('modal-custom-panel');
+
+      if (tab === 'quick') {
+        qTab.className = 'py-2.5 text-sm font-semibold border-b-2 border-tealbrand-700 text-tealbrand-700';
+        cTab.className = 'py-2.5 text-sm font-semibold border-b-2 border-transparent text-stone-500';
+        qPanel.classList.remove('hidden');
+        cPanel.classList.add('hidden');
+      } else {
+        cTab.className = 'py-2.5 text-sm font-semibold border-b-2 border-tealbrand-700 text-tealbrand-700';
+        qTab.className = 'py-2.5 text-sm font-semibold border-b-2 border-transparent text-stone-500';
+        cPanel.classList.remove('hidden');
+        qPanel.classList.add('hidden');
+        setTimeout(initPickerMap, 120);
+      }
+    }
+
+    function addCuratedSpot(index) {
+      const spot = CURATED_SPOTS[index];
+      const day = Number(document.getElementById('modal-day-select').value);
+      itinerary.push({
+        id: 'u-' + Date.now() + Math.random().toString(36).slice(2, 6),
+        day,
+        time: spot.time,
+        category: spot.category,
+        nameEn: spot.nameEn,
+        nameZh: spot.nameZh,
+        notesEn: spot.notesEn,
+        notesZh: spot.notesZh,
+        lat: spot.lat,
+        lng: spot.lng
+      });
+      saveItinerary();
+      closeAddModal();
+      renderItinerary();
+      updateMap();
+      showToast(I18N[currentLang].addedToast);
+    }
+
+    function initPickerMap() {
+      if (!pickerMap) {
+        pickerMap = L.map('picker-map').setView([13.7367, 100.5600], 12);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        }).addTo(pickerMap);
+        pickerMarker = L.marker([13.7367, 100.5600], { draggable: true }).addTo(pickerMap);
+
+        pickerMap.on('click', e => {
+          updatePickedCoords(e.latlng.lat, e.latlng.lng);
+        });
+        pickerMarker.on('dragend', () => {
+          const pos = pickerMarker.getLatLng();
+          updatePickedCoords(pos.lat, pos.lng);
+        });
+      } else {
+        pickerMap.invalidateSize();
+      }
+    }
+
+    function updatePickedCoords(lat, lng) {
+      document.getElementById('custom-lat').value = lat.toFixed(4);
+      document.getElementById('custom-lng').value = lng.toFixed(4);
+      document.getElementById('picked-coords-label').textContent = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+      if (pickerMarker) pickerMarker.setLatLng([lat, lng]);
+    }
+
+    function syncPickerFromInputs() {
+      const lat = parseFloat(document.getElementById('custom-lat').value) || 13.7367;
+      const lng = parseFloat(document.getElementById('custom-lng').value) || 100.5600;
+      document.getElementById('picked-coords-label').textContent = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+      if (pickerMarker) pickerMarker.setLatLng([lat, lng]);
+      if (pickerMap) pickerMap.panTo([lat, lng]);
+    }
+
+    function saveCustomDestination() {
+      const nameEn = document.getElementById('custom-name-en').value.trim();
+      const nameZh = document.getElementById('custom-name-zh').value.trim();
+      if (!nameEn && !nameZh) {
+        showToast(currentLang === 'en' ? 'Please enter a place name.' : '請輸入地點名稱。');
+        return;
+      }
+      const day = Number(document.getElementById('modal-day-select').value);
+      const category = document.getElementById('custom-category').value;
+      const time = document.getElementById('custom-time').value.trim() || '14:00';
+      const notes = document.getElementById('custom-notes').value.trim();
+      const lat = parseFloat(document.getElementById('custom-lat').value) || 13.7367;
+      const lng = parseFloat(document.getElementById('custom-lng').value) || 100.5600;
+
+      itinerary.push({
+        id: 'c-' + Date.now(),
+        day, time, category,
+        nameEn: nameEn || nameZh,
+        nameZh: nameZh || nameEn,
+        notesEn: notes,
+        notesZh: notes,
+        lat, lng
+      });
+      saveItinerary();
+      closeAddModal();
+      document.getElementById('custom-name-en').value = '';
+      document.getElementById('custom-name-zh').value = '';
+      document.getElementById('custom-notes').value = '';
+      renderItinerary();
+      updateMap();
+      showToast(I18N[currentLang].addedToast);
+    }
+
+    // ==================== TOOLKIT ====================
+    function convertCurrency(source) {
+      const rate = parseFloat(document.getElementById('fx-rate').value) || 4.35;
+      const thbEl = document.getElementById('fx-thb');
+      const hkdEl = document.getElementById('fx-hkd');
+      if (source === 'thb') {
+        const val = parseFloat(thbEl.value) || 0;
+        hkdEl.value = (val / rate).toFixed(2);
+      } else {
+        const val = parseFloat(hkdEl.value) || 0;
+        thbEl.value = (val * rate).toFixed(0);
+      }
+    }
+
+    function setThbAmount(amount) {
+      document.getElementById('fx-thb').value = amount;
+      convertCurrency('thb');
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      const doneCount = checklist.filter(i => i.done).length;
+      document.getElementById('checklist-progress').textContent = `${doneCount} / ${checklist.length}`;
+
+      container.innerHTML = checklist.map(item => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-stone-50 hover:bg-sand/60 transition-colors">
+          <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCheck('${item.id}')" class="w-4 h-4 accent-tealbrand-700 rounded">
+            <span class="text-xs sm:text-sm ${item.done ? 'line-through text-stone-400' : 'text-stone-800 font-medium'} truncate">
+              ${currentLang === 'en' ? (item.textEn || item.textZh) : (item.textZh || item.textEn)}
+            </span>
+          </label>
+          <button onclick="deleteCheck('${item.id}')" class="text-stone-400 hover:text-red-500 text-xs px-1">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleCheck(id) {
+      const item = checklist.find(i => i.id === id);
+      if (item) { item.done = !item.done; saveChecklist(); renderChecklist(); }
+    }
+
+    function deleteCheck(id) {
+      checklist = checklist.filter(i => i.id !== id);
+      saveChecklist();
+      renderChecklist();
+    }
+
+    function addChecklistItem() {
+      const input = document.getElementById('new-check-item');
+      const val = input.value.trim();
+      if (!val) return;
+      checklist.push({ id: 'ck-' + Date.now(), textEn: val, textZh: val, done: false });
+      input.value = '';
+      saveChecklist();
+      renderChecklist();
+    }
+
+    function renderPhrases() {
+      const container = document.getElementById('phrases-container');
+      const dict = I18N[currentLang];
+      container.innerHTML = THAI_PHRASES.map((p, idx) => `
+        <div class="border border-stone-200 rounded-xl p-3 space-y-1.5 bg-cream/50">
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-xs font-bold text-stone-900">${currentLang === 'en' ? p.en : p.zh}</div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="showDriverCard(${idx})" class="px-2 py-1 rounded-lg bg-tealbrand-700 text-white text-[10px] font-semibold hover:bg-tealbrand-800">${dict.showBtn}</button>
+              <button onclick="copyText('${p.thai.replace(/'/g, "\\'")}')" class="px-2 py-1 rounded-lg bg-white border border-stone-200 text-stone-700 text-[10px] font-semibold hover:bg-stone-50">${dict.copyBtn}</button>
+            </div>
+          </div>
+          <div class="text-sm font-semibold text-tealbrand-800">${p.thai}</div>
+          <div class="text-[11px] text-stone-500 italic">${p.phonetic}</div>
+        </div>
+      `).join('');
+    }
+
+    function showDriverCard(idx) {
+      const p = THAI_PHRASES[idx] || THAI_PHRASES[0];
+      activeDriverText = p.thai;
+      document.getElementById('driver-label').textContent = currentLang === 'en' ? p.en : p.zh;
+      document.getElementById('driver-thai').textContent = p.thai;
+      document.getElementById('driver-sub').textContent = p.sub || p.phonetic;
+      document.getElementById('driver-copy-btn').onclick = () => copyText(activeDriverText);
+      document.getElementById('driver-modal').classList.remove('hidden');
+    }
+
+    function closeDriverCard() {
+      document.getElementById('driver-modal').classList.add('hidden');
+    }
+
+    // ==================== BOOTSTRAP ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      initMap();
+      setLanguage(currentLang);
+      switchTab('itinerary');
+      setMobileView('list');
+      convertCurrency('thb');
+    });
+  </script>
+
+  <!-- ==================== FIREBASE REAL-TIME SYNC MODULE ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'bangkok-family-trip-default';
+    let db = null;
+    let auth = null;
+    let tripDocRef = null;
+    let isAuthenticated = false;
+
+    async function initFirebaseSync() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          if (window.setSyncStatus) window.setSyncStatus('offline');
+          return;
+        }
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Authenticate BEFORE any Firestore queries
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        if (!auth.currentUser) {
+          if (window.setSyncStatus) window.setSyncStatus('offline');
+          return;
+        }
+        isAuthenticated = true;
+
+        // RULE 1: Strict public collaborative path for the family trip
+        tripDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'family_trips', 'bangkok-2026');
+
+        // Real-time listener for family-wide updates
+        onSnapshot(
+          tripDocRef,
+          (snapshot) => {
+            if (snapshot.exists()) {
+              const data = snapshot.data();
+              if (window._applyRemoteTripData) {
+                window._applyRemoteTripData(data);
+              }
+            } else {
+              // Seed initial default trip data to the cloud on first load
+              setDoc(tripDocRef, {
+                itinerary: window.DEFAULT_ITINERARY || [],
+                checklist: window.DEFAULT_CHECKLIST || [],
+                updatedAt: Date.now()
+              }, { merge: true }).catch((err) => {
+                console.error('Seed error:', err);
+              });
+            }
+            if (window.setSyncStatus) window.setSyncStatus('live');
+          },
+          (error) => {
+            console.error('Firestore onSnapshot error:', error);
+            if (window.setSyncStatus) window.setSyncStatus('offline');
+          }
+        );
+
+        // Expose cloud save helper to the main script
+        window._saveTripToCloud = async (partialPayload) => {
+          if (!isAuthenticated || !auth.currentUser || !tripDocRef) return;
+          if (window.setSyncStatus) window.setSyncStatus('connecting');
+          try {
+            await setDoc(tripDocRef, {
+              ...partialPayload,
+              updatedAt: Date.now()
+            }, { merge: true });
+            if (window.setSyncStatus) window.setSyncStatus('live');
+          } catch (err) {
+            console.error('Cloud save error:', err);
+            if (window.setSyncStatus) window.setSyncStatus('offline');
+          }
+        };
+      } catch (err) {
+        console.error('Firebase initialization error:', err);
+        if (window.setSyncStatus) window.setSyncStatus('offline');
+      }
+    }
+
+    initFirebaseSync();
+  </script>
+</body>
+</html>
