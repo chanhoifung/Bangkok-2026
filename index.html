@@ -2056,7 +2056,14 @@
           return;
         }
 
-        const firebaseConfig = JSON.parse(__firebase_config);
+        const firebaseConfig = {
+  apiKey: "AIzaSyDpqS2GT5X6SSwdv9V3txvQu4tBRt4xapg",
+  authDomain: "bangkok-2026-f0cec.firebaseapp.com",
+  projectId: "bangkok-2026-f0cec",
+  storageBucket: "bangkok-2026-f0cec.firebasestorage.app",
+  messagingSenderId: "538638760436",
+  appId: "1:538638760436:web:b128446208f1edf42ca1a1"
+};
         const app = initializeApp(firebaseConfig);
         auth = getAuth(app);
         db = getFirestore(app);
