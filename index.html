@@ -203,6 +203,10 @@
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           <span class="whitespace-nowrap" data-i18n="tabExpenses">Expenses</span>
         </button>
+        <button id="nav-thai" onclick="switchTab('thai')" class="nav-tab inline-flex items-center gap-1.5 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap shrink-0 transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+          <span class="whitespace-nowrap" data-i18n="tabThai">Thai Phrases</span>
+        </button>
         <button id="nav-toolkit" onclick="switchTab('toolkit')" class="nav-tab inline-flex items-center gap-1.5 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap shrink-0 transition-colors">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           <span class="whitespace-nowrap" data-i18n="tabToolkit">Toolkit</span>
@@ -545,6 +549,56 @@
 
       <div id="expenses-container" class="space-y-1.5">
         <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ===== TAB 6: THAI PHRASE REFERENCE ===== -->
+    <section id="tab-thai" class="hidden space-y-5">
+      <div>
+        <h2 class="text-xl font-bold text-stone-900" data-i18n="thaiHeading">Thai Travel Phrasebook</h2>
+        <p class="text-sm text-stone-500 mt-0.5" data-i18n="thaiSub">A quick alphabet chart with English phonetics, numbers, and useful phrases for Bangkok.</p>
+      </div>
+
+      <!-- Alphabet Reference -->
+      <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-5 space-y-5">
+        <h3 class="font-bold text-stone-900 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-tealbrand-50 text-tealbrand-700 flex items-center justify-center">🔤</span>
+          <span data-i18n="thaiAlphabetTitle">Thai Alphabet & Phonetics</span>
+        </h3>
+        <p class="text-xs text-stone-500 leading-relaxed" data-i18n="thaiAlphabetHint">Romanizations are approximate travel pronunciations. Thai is tonal — the tone mark changes the meaning of a syllable.</p>
+
+        <div class="space-y-2.5">
+          <div class="text-xs font-bold text-stone-700" data-i18n="thaiConsonants">Consonants (44)</div>
+          <div id="thai-consonants" class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-1.5 sm:gap-2"></div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="text-xs font-bold text-stone-700" data-i18n="thaiVowels">Common Vowels</div>
+          <div id="thai-vowels" class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-1.5 sm:gap-2"></div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="text-xs font-bold text-stone-700" data-i18n="thaiTones">Tone Marks</div>
+          <div id="thai-tones" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Numbers -->
+      <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-5 space-y-3">
+        <h3 class="font-bold text-stone-900 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-amberbrand-50 text-amberbrand-600 flex items-center justify-center">🔢</span>
+          <span data-i18n="thaiNumbersTitle">Numbers 1–10</span>
+        </h3>
+        <div id="thai-numbers" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+      </div>
+
+      <!-- Categorized Phrases -->
+      <div class="space-y-5">
+        <h3 class="font-bold text-stone-900 flex items-center gap-2 px-1">
+          <span class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">💬</span>
+          <span data-i18n="thaiPhrasesTitle">Useful Travel Phrases</span>
+        </h3>
+        <div id="thai-phrases" class="space-y-4"></div>
       </div>
     </section>
 
@@ -1011,6 +1065,118 @@
       }
     ];
 
+    // ==================== THAI REFERENCE DATA ====================
+    // [letter, spoken name, initial sound / English phonetic]
+    const THAI_CONSONANTS = [
+      ['ก', 'goh-gai', 'k'], ['ข', 'kho-khai', 'kh'], ['ฃ', 'kho-khuat', 'kh · obsolete'], ['ค', 'kho-khwai', 'kh'],
+      ['ฅ', 'kho-khon', 'kh · obsolete'], ['ฆ', 'kho-ra-khang', 'kh'], ['ง', 'ngo-ngu', 'ng'],
+      ['จ', 'cho-chan', 'ch'], ['ฉ', 'cho-ching', 'ch'], ['ช', 'cho-chang', 'ch'],
+      ['ซ', 'so-so', 's'], ['ฌ', 'cho-choe', 'ch'], ['ญ', 'yo-ying', 'y'],
+      ['ฎ', 'do-chada', 'd'], ['ฏ', 'to-pa-tak', 't'], ['ฐ', 'tho-than', 't'],
+      ['ฑ', 'tho-montho', 't'], ['ฒ', 'tho-phuthao', 't'], ['ณ', 'no-nen', 'n'],
+      ['ด', 'do-dek', 'd'], ['ต', 'to-tao', 't'], ['ถ', 'tho-thung', 'th'],
+      ['ท', 'tho-thahan', 'th'], ['ธ', 'tho-thong', 'th'], ['น', 'no-nu', 'n'],
+      ['บ', 'bo-baimai', 'b'], ['ป', 'po-pla', 'p'], ['ผ', 'pho-phueng', 'ph'],
+      ['ฝ', 'fo-fa', 'f'], ['พ', 'pho-phan', 'ph'], ['ฟ', 'fo-fan', 'f'],
+      ['ภ', 'pho-samphao', 'ph'], ['ม', 'mo-ma', 'm'], ['ย', 'yo-yak', 'y'], ['ร', 'ro-rua', 'r'],
+      ['ล', 'lo-ling', 'l'], ['ว', 'wo-waen', 'w'], ['ศ', 'so-sala', 's'],
+      ['ษ', 'so-susi', 's'], ['ส', 'so-sua', 's'], ['ห', 'ho-hip', 'h'],
+      ['ฬ', 'lo-chula', 'l'], ['อ', 'o-ang', '—'], ['ฮ', 'ho-nokhuk', 'h']
+    ];
+
+    // [vowel symbol, English phonetic]
+    const THAI_VOWELS = [
+      ['อะ', 'a'], ['อา', 'aa'], ['อิ', 'i'], ['อี', 'ii'],
+      ['อึ', 'ue'], ['อื', 'uee'], ['อุ', 'u'], ['อู', 'uu'],
+      ['เอ', 'e'], ['แอ', 'ae'], ['โอ', 'o'], ['ออ', 'or'],
+      ['เออะ', 'oe'], ['เออ', 'oe'], ['เอีย', 'ia'], ['เอือ', 'uea'],
+      ['อัว', 'ua'], ['ใอ', 'ai'], ['ไอ', 'ai'], ['เอา', 'ao'],
+      ['อำ', 'am'], ['เอม', 'em'], ['ออม', 'om']
+    ];
+
+    // [tone mark, English name, sound]
+    const THAI_TONES = [
+      ['', 'Mid', 'no mark'],
+      ['่', 'Low', 'low falling'],
+      ['้', 'Falling', 'falling'],
+      ['๊', 'High', 'high'],
+      ['๋', 'Rising', 'rising']
+    ];
+
+    // [digit, Thai word, phonetic]
+    const THAI_NUMBERS = [
+      ['1', 'หนึ่ง', 'neung'], ['2', 'สอง', 'song'], ['3', 'สาม', 'sam'],
+      ['4', 'สี่', 'see'], ['5', 'ห้า', 'haa'], ['6', 'หก', 'hok'],
+      ['7', 'เจ็ด', 'jet'], ['8', 'แปด', 'paet'], ['9', 'เก้า', 'gao'],
+      ['10', 'สิบ', 'sip']
+    ];
+
+    const THAI_PHRASE_GROUPS = [
+      {
+        key: 'greetings', icon: '👋',
+        en: 'Greetings & Basics', zh: '問候與基礎',
+        items: [
+          { en: 'Hello / Goodbye (polite)', zh: '你好／再見（禮貌）', thai: 'สวัสดี', roman: 'sa-wat-dee (krap / ka)' },
+          { en: 'Thank you very much', zh: '非常感謝', thai: 'ขอบคุณมาก', roman: 'khop khun maak' },
+          { en: 'Please', zh: '請', thai: 'กรุณา', roman: 'groo-naa' },
+          { en: 'Yes / No', zh: '是／不', thai: 'ใช่ / ไม่', roman: 'chai / mai' },
+          { en: 'Excuse me / Sorry', zh: '不好意思／對不起', thai: 'ขอโทษ', roman: 'kho-thot' },
+          { en: 'How are you?', zh: '你好嗎？', thai: 'เป็นอย่างไรบ้าง', roman: 'pen yang-rai bang' },
+          { en: 'I am fine, thank you', zh: '我很好，謝謝', thai: 'สบายดี ขอบคุณ', roman: 'sa-bai dee khop khun' },
+          { en: 'Do you speak English?', zh: '你會說英語嗎？', thai: 'พูดภาษาอังกฤษได้ไหม', roman: 'phut phaa-sa ang-grit dai mai' }
+        ]
+      },
+      {
+        key: 'transport', icon: '🚕',
+        en: 'Getting Around', zh: '交通出行',
+        items: [
+          { en: 'Please turn on the meter', zh: '請打錶', thai: 'กรุณาเปิดมิเตอร์', roman: 'groo-naa poot mi-ter' },
+          { en: 'Please take me to the hotel', zh: '請載我去酒店', thai: 'ไปโรงแรม โปรด', roman: 'pai rong-ram, proot' },
+          { en: 'Stop here, please', zh: '請在這裡停車', thai: 'จอดที่นี่', roman: 'jot thee nee' },
+          { en: 'Where is the BTS station?', zh: 'BTS 站在哪裡？', thai: 'สถานี BTS อยู่ที่ไหน', roman: 'sa-ta-nee BTS yoo thee nai' },
+          { en: 'Where is the airport?', zh: '機場在哪裡？', thai: 'สนามบินอยู่ที่ไหน', roman: 'sa-naam-bin yoo thee nai' },
+          { en: 'How long does it take?', zh: '需要多久？', thai: 'ใช้เวลานานเท่าไหร่', roman: 'chai way-laa naan tao-rai' },
+          { en: 'How much is the fare?', zh: '車費多少？', thai: 'ราคาเท่าไหร่', roman: 'raa-kaa tao-rai' }
+        ]
+      },
+      {
+        key: 'food', icon: '🍜',
+        en: 'Food & Drink', zh: '飲食',
+        items: [
+          { en: 'Not spicy / A little spicy', zh: '不要辣／微辣', thai: 'ไม่เผ็ด / เผ็ดน้อย', roman: 'mai phet / phet noy' },
+          { en: 'Delicious!', zh: '好吃！', thai: 'อร่อย', roman: 'a-roi' },
+          { en: 'A bottle of water', zh: '一瓶水', thai: 'น้ำหนึ่งขวด', roman: 'nam neung khot' },
+          { en: 'Beer, please', zh: '請來杯啤酒', thai: 'ขอเบียร์', roman: 'kho bia' },
+          { en: 'The bill, please', zh: '請結帳', thai: 'เช็คบิล', roman: 'chek bin' },
+          { en: 'I am allergic to peanuts / seafood', zh: '我對花生／海鮮過敏', thai: 'แพ้ถั่วลิสง / อาหารทะเล', roman: 'pae tua-li-song / aa-han ta-lay' }
+        ]
+      },
+      {
+        key: 'shopping', icon: '🛍️',
+        en: 'Shopping & Money', zh: '購物與金錢',
+        items: [
+          { en: 'How much is this?', zh: '這個多少錢？', thai: 'อันนี้ราคาเท่าไหร่', roman: 'an-nee raa-kaa tao-rai' },
+          { en: 'Too expensive', zh: '太貴了', thai: 'แพงไป', roman: 'paeng bpai' },
+          { en: 'Can you give a discount?', zh: '可以打折嗎？', thai: 'ลดราคาได้ไหม', roman: 'lot raa-kaa dai mai' },
+          { en: 'Cheaper, please', zh: '便宜一點，謝謝', thai: 'ถูกลงหน่อย', roman: 'thook long noi' },
+          { en: 'I will take it', zh: '我要這個', thai: 'เอาอันนี้', roman: 'ao an-nee' },
+          { en: 'Can I pay by card?', zh: '可以刷卡嗎？', thai: 'จ่ายด้วยบัตรได้ไหม', roman: 'jaai duay bat dai mai' }
+        ]
+      },
+      {
+        key: 'emergency', icon: '🆘',
+        en: 'Emergency & Help', zh: '緊急求助',
+        items: [
+          { en: 'Help!', zh: '救命！', thai: 'ช่วยด้วย', roman: 'chuay duay' },
+          { en: 'Call the police', zh: '報警', thai: 'โทรหาตำรวจ', roman: 'tho ha tam-ruat' },
+          { en: 'I need a doctor', zh: '我需要醫生', thai: 'ต้องการหมอ', roman: 'tong gaan mo' },
+          { en: 'Where is the toilet?', zh: '洗手間在哪裡？', thai: 'ห้องน้ำอยู่ที่ไหน', roman: 'hong nam yoo thee nai' },
+          { en: 'I do not understand', zh: '我聽不懂', thai: 'ไม่เข้าใจ', roman: 'mai khao jai' },
+          { en: 'Please call my hotel', zh: '請打電話給我的酒店', thai: 'โทรหาโรงแรมของฉัน', roman: 'tho ha rong-ram khong chan' }
+        ]
+      }
+    ];
+
     // Translations dictionary
     const I18N = {
       en: {
@@ -1023,7 +1189,18 @@
         tabBookings: 'Bookings',
         tabShopping: 'Shopping List',
         tabExpenses: 'Expenses',
+        tabThai: 'Thai Phrases',
         tabToolkit: 'Toolkit',
+        thaiHeading: 'Thai Travel Phrasebook',
+        thaiSub: 'A quick alphabet chart with English phonetics, numbers, and useful phrases for Bangkok.',
+        thaiAlphabetTitle: 'Thai Alphabet & Phonetics',
+        thaiAlphabetHint: 'Romanizations are approximate travel pronunciations. Thai is tonal — the tone mark changes the meaning of a syllable. ฃ and ฅ are obsolete and rarely seen.',
+        thaiConsonants: 'Consonants (44)',
+        thaiVowels: 'Common Vowels',
+        thaiTones: 'Tone Marks',
+        thaiNumbersTitle: 'Numbers 1–10',
+        thaiPhrasesTitle: 'Useful Travel Phrases',
+        thaiCopy: 'Copy',
         shoppingHeading: 'Shopping List',
         shoppingSub: 'Things to buy in Bangkok — add items and tick them off as you shop.',
         shoppingCardTitle: 'Items to Buy',
@@ -1143,7 +1320,18 @@
         tabBookings: '已確認預訂',
         tabShopping: '購物清單',
         tabExpenses: '開支紀錄',
+        tabThai: '泰語詞彙',
         tabToolkit: '實用工具',
+        thaiHeading: '泰國旅行常用語',
+        thaiSub: '泰文字母與英文注音速查表，附數字及曼谷旅行常用句。',
+        thaiAlphabetTitle: '泰文字母與注音',
+        thaiAlphabetHint: '羅馬拼音僅供旅行參考。泰語是聲調語言，聲調符號會改變音節意思。ฃ 和 ฅ 為已廢棄字母，很少見。',
+        thaiConsonants: '輔音（44 個）',
+        thaiVowels: '常見元音',
+        thaiTones: '聲調符號',
+        thaiNumbersTitle: '數字 1–10',
+        thaiPhrasesTitle: '旅行常用句',
+        thaiCopy: '複製',
         shoppingHeading: '購物清單',
         shoppingSub: '在曼谷要買的東西——新增項目，買完逐一勾選。',
         shoppingCardTitle: '購物項目',
@@ -1430,6 +1618,7 @@
       renderShoppingList();
       renderExpenses();
       renderPhrases();
+      renderThaiReference();
       renderModalDayOptions();
       renderQuickAddList();
       setSyncStatus(currentSyncState);
@@ -1437,7 +1626,7 @@
 
     // ==================== TABS & MOBILE VIEW ====================
     function switchTab(tab) {
-      ['itinerary', 'bookings', 'shopping', 'expenses', 'toolkit'].forEach(t => {
+      ['itinerary', 'bookings', 'shopping', 'expenses', 'thai', 'toolkit'].forEach(t => {
         const panel = document.getElementById(`tab-${t}`);
         if (panel) {
           panel.classList.toggle('hidden', t !== tab);
@@ -2335,6 +2524,85 @@
           <div class="text-[11px] text-stone-500 italic">${p.phonetic}</div>
         </div>
       `).join('');
+    }
+
+    function renderThaiReference() {
+      const dict = I18N[currentLang];
+
+      // Consonant grid
+      const consEl = document.getElementById('thai-consonants');
+      if (consEl) {
+        consEl.innerHTML = THAI_CONSONANTS.map(([letter, name, sound]) => `
+          <div class="rounded-xl bg-stone-50 border border-stone-100 p-1.5 sm:p-2 text-center">
+            <div class="text-lg sm:text-xl font-bold text-tealbrand-800 leading-tight">${letter}</div>
+            <div class="text-[9px] sm:text-[10px] text-stone-500 mt-0.5 leading-tight break-words">${name}</div>
+            <div class="text-[9px] sm:text-[10px] font-semibold break-words ${sound.includes('obsolete') ? 'text-stone-400' : 'text-amberbrand-700'}">${sound}</div>
+          </div>
+        `).join('');
+      }
+
+      // Vowel grid
+      const vowEl = document.getElementById('thai-vowels');
+      if (vowEl) {
+        vowEl.innerHTML = THAI_VOWELS.map(([symbol, sound]) => `
+          <div class="rounded-xl bg-stone-50 border border-stone-100 p-1.5 sm:p-2 text-center">
+            <div class="text-lg sm:text-xl font-bold text-tealbrand-800 leading-tight">${symbol}</div>
+            <div class="text-[9px] sm:text-[10px] font-semibold text-amberbrand-700 mt-0.5">${sound}</div>
+          </div>
+        `).join('');
+      }
+
+      // Tone marks
+      const toneEl = document.getElementById('thai-tones');
+      if (toneEl) {
+        toneEl.innerHTML = THAI_TONES.map(([mark, name, desc]) => `
+          <div class="inline-flex items-center gap-2 rounded-full bg-stone-50 border border-stone-200 px-3 py-1.5">
+            <span class="text-lg font-bold text-tealbrand-800 leading-none w-4 text-center">${mark || '<span class="text-stone-300">∅</span>'}</span>
+            <span class="text-[11px] font-bold text-stone-800">${name}</span>
+            <span class="text-[10px] text-stone-500">${desc}</span>
+          </div>
+        `).join('');
+      }
+
+      // Numbers
+      const numEl = document.getElementById('thai-numbers');
+      if (numEl) {
+        numEl.innerHTML = THAI_NUMBERS.map(([digit, thai, roman]) => `
+          <div class="rounded-xl bg-stone-50 border border-stone-100 p-2.5 text-center">
+            <div class="text-base font-bold text-stone-900">${digit}</div>
+            <div class="text-sm font-semibold text-tealbrand-800 mt-0.5">${thai}</div>
+            <div class="text-[10px] italic text-stone-500">${roman}</div>
+          </div>
+        `).join('');
+      }
+
+      // Categorized phrase groups
+      const phraseEl = document.getElementById('thai-phrases');
+      if (phraseEl) {
+        phraseEl.innerHTML = THAI_PHRASE_GROUPS.map(group => `
+          <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-4 sm:p-5">
+            <h4 class="font-bold text-stone-900 flex items-center gap-2 mb-2.5">
+              <span class="text-lg">${group.icon}</span>
+              ${currentLang === 'en' ? group.en : group.zh}
+            </h4>
+            <div class="divide-y divide-stone-100">
+              ${group.items.map(item => `
+                <div class="py-2.5 flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-stone-900">
+                      ${currentLang === 'en' ? item.en : item.zh}
+                      <span class="text-stone-400 font-normal"> · ${currentLang === 'en' ? item.zh : item.en}</span>
+                    </div>
+                    <div class="text-sm font-semibold text-tealbrand-800 mt-0.5">${item.thai}</div>
+                    <div class="text-[11px] italic text-stone-500 mt-0.5">${item.roman}</div>
+                  </div>
+                  <button onclick="copyText('${item.thai.replace(/'/g, "\\'")}')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-white border border-stone-200 text-stone-600 text-[10px] font-semibold hover:bg-stone-50">${dict.thaiCopy}</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
     }
 
     function showDriverCard(idx) {
